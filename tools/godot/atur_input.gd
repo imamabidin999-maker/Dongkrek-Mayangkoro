@@ -36,6 +36,7 @@ func _initialize() -> void:
 
 func _kunci(kode: Key) -> InputEventKey:
 	var e := InputEventKey.new()
+	e.device = -1  # semua perangkat, supaya tidak bergantung pada nomor perangkat versi Godot tertentu
 	e.physical_keycode = kode
 	return e
 
@@ -57,5 +58,6 @@ func _sumbu(sumbu: JoyAxis, arah: float) -> InputEventJoypadMotion:
 
 func _mouse(tombol: MouseButton) -> InputEventMouseButton:
 	var e := InputEventMouseButton.new()
+	e.device = -1
 	e.button_index = tombol
 	return e

@@ -46,6 +46,17 @@ func test_input_map_lengkap_untuk_keyboard_dan_gamepad() -> void:
 		assert_true(ada_gamepad, "%s punya tombol gamepad" % aksi)
 
 
+func test_tombol_keyboard_berlaku_untuk_nomor_perangkat_lama_dan_baru() -> void:
+	# Godot 4.7 memberi keyboard nomor perangkat khusus, versi lama memakai 0.
+	# Binding memakai "semua perangkat" (-1), jadi keduanya harus tetap cocok.
+	for nomor: int in [0, 16]:
+		var e := InputEventKey.new()
+		e.device = nomor
+		e.physical_keycode = KEY_A
+		e.pressed = true
+		assert_true(InputMap.event_is_action(e, &"gerak_kiri"), "tombol A dari perangkat %d" % nomor)
+
+
 func test_teks_lewat_sistem_terjemahan() -> void:
 	var locale_lama: String = TranslationServer.get_locale()
 	TranslationServer.set_locale("id")
