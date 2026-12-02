@@ -6,7 +6,7 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
 
 - **Status:** perlu playtest. Semua kriteria terbukti lewat tes dan screenshot, tapi rasa geraknya hanya bisa kamu nilai sendiri.
 - **Yang dikerjakan:**
-  - Semua angka gerak dikumpulkan di satu Resource, `data/tuning/gerak_perot.tres` (kelas `TuningGerak`). Isinya: jalan 180 px/detik, kecepatan penuh dalam 0,08 detik, berhenti dalam 0,06 detik, dash 80 px dalam 0,15 detik, kebal 0,2 detik, jeda 0,35 detik, dua dash beruntun, antrean tombol 0,1 detik, dan kehalusan kamera 10.
+  - Semua angka gerak dikumpulkan di satu Resource, `data/tuning/gerak_perot.tres` (kelas `TuningGerak`). Isinya: jalan 180 px/detik, kecepatan penuh dalam 0,08 detik, berhenti dalam 0,06 detik, toleransi diagonal 0,1 detik, dash 80 px dalam 0,15 detik, kebal 0,2 detik, jeda 0,35 detik, dua dash beruntun, antrean tombol 0,1 detik, koreksi sudut 4 px, dan kehalusan kamera 10.
   - Logika dash (`PengaturDash`) dan hitungan jalan (`GerakJalan`) dibuat tanpa fisika, jadi bisa dites dengan waktu buatan.
   - Perot sebagai CharacterBody2D mode melayang: bergerak 8 arah dengan akselerasi singkat, dash yang membuat kebal, dan langsung kembali ke kecepatan jalan setelah dash tanpa meluncur.
   - Kamera mengikuti dengan halus di langkah fisika dan berhenti di tepi ruangan.
@@ -14,11 +14,13 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   - Aset dipasang setelah logika lolos tes: sprite Perot 8 arah (tiga arah kiri digambar sendiri sehingga keris tetap di tangan kanan), bayangan pucat saat dash, dan ubin kampung.
   - Scene utama sementara diarahkan ke ruang uji, jadi F5 langsung bisa dimainkan.
 - **Bukti:**
-  - `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` → `Tests 49, Passing Tests 49, Asserts 180, ---- All tests passed! ----`, exit 0. Hasilnya sama dari clone baru.
+  - `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` → `Tests 63, Passing Tests 63, Asserts 207, ---- All tests passed! ----`, exit 0, stabil di tiga putaran berturut-turut. Sebelum perbaikan dari review, 49 tes juga lulus dari clone baru dan stabil di lima putaran.
   - Tes logika dash (`tests/unit/test_dash.gd`, 11 tes): jarak 80 px dalam tepat 9 frame, kebal tepat 12 frame (0,2 detik), dash ketiga ditolak, jatah penuh lagi tepat 21 frame (0,35 detik) setelah dash terakhir selesai, antrean tombol, dan antrean yang kedaluwarsa.
   - Tes integrasi dengan fisika sungguhan (`tests/integrasi/test_gerak_perot.gd`, 9 tes): dash 80 px di tempat terbuka, dash ke dinding setebal satu ubin dan dash beruntun ke pojok tidak menembus, Perot tidak bisa keluar ruangan walau terus dash, kecepatan diagonal tetap 180, tanpa meluncur setelah dash, kamera mengikuti tapi berhenti di tepi.
   - Tesnya dibuktikan tidak kosong. Tiga kerusakan yang sengaja dibuat di logika dash (kebal kependekan, jatah tidak terisi penuh, antrean diabaikan) masing-masing ditangkap tesnya. Saat tabrakan Perot dimatikan, tepat tiga tes dinding yang gagal.
   - Screenshot ruang uji dengan Perot, saat diam dan saat dash ke kiri: `docs/gambar/fase1-ruang-uji.png`. Sudah dilihat: ubin, dinding, batu, sprite, dan bayangan dash tampil benar.
+  - Build hasil ekspor sudah diuji: paketnya dijalankan dengan mesin Linux, 89 persegi dinding termuat, dan screenshot dari paket itu menampilkan ruangan lengkap.
+  - Uji sapuan 154 dash ke dekat sudut balok (sudut −15° sampai +15°, serempetan 0,2–3 px, dari atas dan bawah): 122 lolos dari sudut, 32 meluncur di sepanjang dinding, dan tidak ada yang berhenti mati. Sebelum perbaikan, 36 dash berhenti mati di sekitar 15 px.
 - **Keputusan teknis:**
   - Dengan stik analog, Perot bisa bergerak ke arah mana pun seperti di Hades. Keyboard memberi 8 arah, dan sprite memilih arah terdekat dari delapan.
   - Arah dash mengikuti input. Kalau tidak ada input, Perot dash ke arah hadapnya.
@@ -27,6 +29,20 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   - Kamera diproses di langkah fisika supaya tidak bergetar terhadap Perot.
   - Tabrakan dibangun dari denah (persegi digabung per baris). Gambar ubin hanya tampilan, jadi mengganti ubin tidak mengubah tabrakan.
   - Logika dash Perot dibuat di `_enter_tree`, karena `_ready` anak (Tampilan) berjalan lebih dulu.
+  - Arah hadap dikunci ke arah dash selama dash berlangsung.
+  - Kalau satu tombol diagonal dilepas lebih dulu, arah diagonal ditahan 0,1 detik, jadi Perot tetap menghadap serong dan dash tanpa input tetap serong.
+  - Langkah dash terakhir diperpendek, sehingga jaraknya selalu tepat sesuai tuning, apa pun durasinya.
+  - Dash yang menyerempet sudut digeser ke samping paling jauh 4 px supaya lolos. Tabrakan dengan sudut berapa pun boleh meluncur (`wall_min_slide_angle = 0` di `perot.tscn`), jadi dash tidak pernah berhenti mati.
+  - Dash dari antrean memakai arah input saat dash itu benar-benar dimulai.
+  - Denah `.txt` disertakan di build lewat `include_filter="data/*.txt"` di preset ekspor, karena berkas itu bukan resource Godot.
+- **Review independen:** subagent yang tidak melihat proses kerja mencocokkan hasil dengan kriteria Fase 1, dan semua kriteria terpenuhi. Reviewer juga menjalankan sekitar 9.000 dash acak di frekuensi fisika 20 sampai 240 Hz dan 11.088 dash ke lorong dan sudut. Perot tidak pernah menembus atau tersangkut. Reviewer juga merekam 116 frame dan tidak menemukan getar 1 piksel pada kamera. Temuannya, semuanya sudah diperbaiki dengan tes yang lebih dulu terbukti gagal:
+  1. Tinggi: build hasil ekspor tidak punya ruangan karena denah `.txt` tidak ikut dikemas.
+  2. Sedang: Perot bisa menghadap terbalik di tengah dash.
+  3. Arah diagonal hilang kalau satu tombol dilepas sedikit lebih dulu.
+  4. Jarak dash meleset kalau durasinya bukan kelipatan 1/60 detik (0,12 detik jadi 88,9 px).
+  5. Dash bisa berhenti mati saat menyerempet sudut.
+  6. Dash dari antrean memakai arah lama, dan `dash_selesai` tidak dipancarkan.
+  7. Tes kamera dan tes dash ketiga terlalu lemah. Sekarang terbukti menangkap kamera tanpa smoothing dan jeda yang hilang.
 - **Yang perlu kamu rasakan saat playtest** (tekan F5, lalu ubah angka di `data/tuning/gerak_perot.tres` lewat Inspector kalau ada yang kurang pas):
   1. Lari biasa: apakah 180 px/detik terasa lincah, atau masih terlalu pelan atau terlalu cepat?
   2. Mulai dan berhenti: terasa licin, kaku, atau pas?
@@ -37,7 +53,8 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   7. Kamera: terasa ketinggalan, terlalu kaku, atau ada getar di pixel art saat bergerak?
   8. Kalau punya gamepad: coba stik analog dan arah dash.
   9. Bayangan pucat saat dash: terlalu samar atau terlalu mencolok?
-  10. Saat berbelok cepat, apakah arah hadap sprite terasa pas?
+  10. Saat berbelok cepat, apakah arah hadap sprite terasa pas? Coba juga lepas tombol diagonal: Perot seharusnya tetap menghadap serong.
+  11. Dash menyerempet sudut balok atau tiang: apakah lolosnya terasa wajar, atau malah seperti melompat? Jaraknya diatur oleh `dash_koreksi_sudut`.
 - **Pertanyaan terbuka:**
   - Gerak bebas arah dengan stik analog sudah sesuai keinginanmu, atau harus dikunci ke 8 arah saja?
   - Tabrakan batu di ruang uji masih kotak penuh 16×16, padahal gambarnya lebih kecil. Ini dirapikan bersama template ruangan di Fase 5.
