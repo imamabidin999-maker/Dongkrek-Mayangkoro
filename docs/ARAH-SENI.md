@@ -1,6 +1,6 @@
 # Arah seni dan musik
 
-Status: DRAF, menunggu persetujuan pemilik proyek.
+Status: DRAF. Sudah direvisi sesuai masukan pertama (2 Desember 2026): wajah Perot tampak samping dirapikan, Perot dibuat 8 arah, dan pose genderuwo disesuaikan dengan perannya. Bunyi krek sudah terdengar jelas, jadi musik tidak diubah.
 
 Semua gambar dan musik di proyek ini dibuat Claude lewat skrip, bukan digambar atau direkam tangan. Dokumen ini jadi patokannya, supaya aset yang dibuat di fase mana pun tetap terasa satu dunia.
 
@@ -17,6 +17,8 @@ Mockup di atas hanya gambar contoh, belum diambil dari game. Pencahayaannya meni
 - Resolusi dasar 640×360, skala integer, filter nearest.
 - Perot dan warga 32×32. Genderuwo 64×64. Musuh kecil sekitar 24×24. Ubin 16×16.
 - Sudut pandang 3/4 dari atas. Kepala dibuat agak besar supaya ekspresi terbaca di ukuran kecil.
+- Perot bergerak ke 8 arah. Lima pose digambar tangan (depan, serong depan, samping, serong belakang, belakang), dan tiga arah ke kiri dicerminkan. Akibat pencerminan, keris tampak di tangan kiri saat Perot menghadap kiri. Kalau nanti mengganggu, ketiga arah itu bisa digambar sendiri.
+- Lembar sprite Perot berisi 8 baris arah (bawah, bawah_kanan, kanan, atas_kanan, atas, atas_kiri, kiri, bawah_kiri) dan 6 kolom (diam, jalan 4 frame, dash). Urutannya dicatat di `assets/art/karakter/perot.json`.
 - Setiap karakter punya bayangan elips di bawah kaki. Titik kaki sprite 32×32 ada di (16, 29), dan angka ini dipakai untuk posisi di game.
 
 ### Garis, cahaya, dan warna
@@ -28,13 +30,13 @@ Mockup di atas hanya gambar contoh, belum diambil dari game. Pencahayaannya meni
 
 ### Tokoh
 
-- **Roro Perot.** Kebaya putih (mengacu ke sebutan Wewe Putih di kajian UNS), rambut hitam panjang terurai, setangkai mawar merah di rambut, sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan. Ciri "perot" diwujudkan lewat senyum miring yang mengejek, bukan lewat bentuk mulut. Saat dash, Perot meninggalkan bayangan pucat seperti wewe.
-- **Lima genderuwo.** Wajahnya berupa topeng 24×20 piksel dengan ciri topeng Dongkrek: mata bulat melotot, hidung besar, taring, alis tebal, dan rambut gimbal di sekeliling topeng. Badan berbulu dengan bentuk dasar yang sama, sehingga perbedaannya ada di warna, raut, dan atribut:
-  - Merah (amarah): alis menukik, taring terbuka, kedua lengan terangkat.
-  - Kuning (supiyah): mata licik melirik, seringai, kalung koin emas.
-  - Hitam (aluamah): mata mengantuk, mulut tidak berhenti bicara, karung dagangan.
-  - Putih (mutmainah): mata terpejam tenang, senyum, membawa kendi.
-  - Hijau (berani menanggung akibat): tatapan tajam, gading, memegang gada.
+- **Roro Perot.** Kebaya putih (mengacu ke sebutan Wewe Putih di kajian UNS), rambut hitam panjang terurai, setangkai mawar merah di rambut, sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan. Ciri "perot" diwujudkan lewat senyum miring yang mengejek, bukan lewat bentuk mulut. Di tampak samping, wajah tetap berada di dalam bulatan kepala dengan hidung hanya satu piksel, supaya tidak terlihat menjorok ke depan (perbandingannya ada di `docs/gambar/perot-samping-sebelum-sesudah.png`). Saat dash, kepala condong satu piksel, rambut tertinggal di belakang, dan Perot meninggalkan bayangan pucat seperti wewe.
+- **Lima genderuwo.** Wajahnya berupa topeng 24×20 piksel dengan ciri topeng Dongkrek: mata bulat melotot, hidung besar, taring, alis tebal, dan rambut gimbal di sekeliling topeng. Badannya berbulu dengan bentuk dasar yang sama. Warna, raut, pose, dan atributnya mengikuti peran masing-masing di GDD:
+  - Merah, boss area pertama (amarah): alis menukik, taring terbuka, kedua lengan terangkat, mata menyala, dan percik api di sekitarnya.
+  - Kuning, boss area kedua sekaligus juru rayu kekuatan berkutuk (supiyah): mata licik melirik, seringai, kalung koin emas, dan tangan yang menjulurkan seikat padi emas berkilau. Padi itu juga memberi petunjuk ke ilusi padi emas di pertarungannya.
+  - Hitam, pedagang cerewet di sela area (aluamah, serakah tapi enggan bekerja): duduk santai di balik lapak berisi kendi, brem, koin, dan karung. Matanya mengantuk, tapi mulutnya tidak berhenti bicara dan satu tangannya terangkat.
+  - Putih, tempat Perot memulihkan diri (mutmainah): duduk bersila dengan mata terpejam dan senyum tenang, memangku kendi, dan berpendar lembut.
+  - Hijau, boss penjaga gerbang (berani menanggung akibat): berdiri jaga dengan kedua tangan bertumpu pada gada yang kepalanya menyentuh tanah, seperti arca dwarapala di gerbang candi. Topengnya retak di dahi, sebagai tanda ia menanggung akibat perbuatannya.
 - **Eyang Palang.** Blangkon batik, beskap gelap berkancing emas, jenggot dan alis putih, bertongkat. Selalu tampil berwibawa.
 - **Pak Ronda.** Berpeci, berselimut sarung kotak-kotak, membawa kentongan, mata terpejam karena mengantuk. Lucunya datang dari kebiasaannya, bukan dari fisiknya.
 

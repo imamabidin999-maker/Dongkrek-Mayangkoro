@@ -10,4 +10,5 @@ Bawa daftar ini saat berkonsultasi ke sanggar Dongkrek di Mejayan, misalnya Sang
 - [ ] Bunyi dan cara main korek. Sumber menyebut kayu persegi dengan tangkai bergerigi yang digesek. Bandingkan bunyi sintesisnya dengan korek asli.
 - [ ] Laras gamelan Dongkrek (slendro, pelog, atau tanpa laras tertentu). Musik sementara memakai slendro perkiraan.
 - [ ] Desain visual di `docs/gambar/lembar-gaya.png`: topeng lima genderuwo, Roro Perot (kebaya putih, sampur merah, rambut terurai), dan Eyang Palang (blangkon, beskap, jenggot putih, tongkat). Tanyakan apakah penggambarannya pantas, terutama Eyang Palang karena beliau punya keturunan nyata.
+- [ ] Pose Genderuwo Hijau meniru arca dwarapala, penjaga gerbang candi yang bertumpu pada gada. Tanyakan apakah pantas memakai rujukan ini untuk genderuwo, walaupun perannya sama-sama penjaga gerbang. PERLU DICEK.
 - [ ] Nama musuh, berkah, dan istilah lain yang ditandai PERLU DICEK selama pengembangan (Claude menambahkannya ke bawah daftar ini).
