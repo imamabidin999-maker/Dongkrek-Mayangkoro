@@ -10,13 +10,15 @@ Game action roguelite 2D ala Hades, berlatar ritual Dongkrek di Mejayan, Madiun.
 
 ## Perintah
 
-Bagian ini diisi di Fase 0 dengan perintah yang sudah terbukti jalan, lalu dijaga tetap benar.
+Bagian ini diisi di Fase 0 dengan perintah yang sudah terbukti jalan, lalu dijaga tetap benar. Semua perintah dijalankan dari akar repo. Di Windows, ganti `godot` dengan path ke `Godot_v4.7.2-stable_win64_console.exe`.
 
-- Menjalankan game: (belum diisi)
-- Menjalankan semua tes: (belum diisi)
-- Menjalankan satu file tes: (belum diisi)
-- Mengambil screenshot otomatis sebuah scene: (belum diisi)
-- Ekspor build Windows: (belum diisi)
+- Impor aset (wajib sekali setelah clone, dan setelah menambah atau mengubah aset): `godot --headless --path . --import`
+- Menjalankan game: `godot --path .`
+- Menjalankan semua tes: `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` (exit code 0 kalau semua lulus, 1 kalau ada yang gagal)
+- Menjalankan satu file tes: `godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_proyek.gd -gexit` (`-gconfig=` wajib, kalau tidak semua tes ikut jalan)
+- Mengambil screenshot otomatis sebuah scene: `godot --path . --audio-driver Dummy -s res://tools/godot/tangkap_layar.gd -- --scene=res://scenes/utama/utama.tscn --detik=1 --keluar=.screens/utama.png`. Di Linux tanpa layar (lingkungan cloud), awali dengan `xvfb-run -a -s "-screen 0 1280x720x24"`. Hasilnya PNG 640x360.
+- Ekspor build Windows: `godot --headless --path . --export-release "Windows Desktop" build/windows/DongkrekMayangkoro.exe` (butuh export template 4.7.2 terpasang)
+- Menulis ulang input map setelah daftar aksi diubah: `godot --headless --path . -s res://tools/godot/atur_input.gd`
 - Membuat ulang semua gambar: `python3 tools/art/buat_aset.py`
 - Membuat ulang musik dan efek bunyi: `python3 tools/audio/buat_audio.py` (tambahkan `--stem` untuk menyimpan stem per kelompok instrumen di `.screens/stem/`)
 

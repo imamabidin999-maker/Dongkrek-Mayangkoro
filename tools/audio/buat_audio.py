@@ -94,6 +94,9 @@ def main() -> None:
           f"{lufs:.1f} LUFS, puncak {puncak:.2f} dBFS")
 
     if a.stem:
+        # .gdignore supaya Godot tidak mengimpor stem sebagai aset game
+        (AKAR / ".screens").mkdir(exist_ok=True)
+        (AKAR / ".screens" / ".gdignore").touch()
         for stem in ("dongkrek", "kolotomik", "melodi", "modern"):
             s = render(lagu, hanya_stem=stem)
             s = s / max(1e-9, np.max(np.abs(s))) * 0.9
