@@ -1,0 +1,52 @@
+# Dongkrek: Mayangkoro
+
+Game action roguelite 2D ala Hades, berlatar ritual Dongkrek di Mejayan, Madiun. Pemain menjadi Roro Perot yang tiap malam masuk ke alam gaib untuk mencari Roro Ayu Tumpi.
+
+- Desain lengkap ada di `docs/GDD.md`. File ini sumber kebenaran untuk semua keputusan desain.
+- Rencana kerja per fase ada di `docs/ROADMAP.md`.
+- Status terakhir ada di `docs/PROGRESS.md`. Baca file ini di awal setiap sesi.
+- Hal budaya yang belum pasti dicatat di `docs/CEK-BUDAYA.md`.
+
+## Perintah
+
+Bagian ini diisi di Fase 0 dengan perintah yang sudah terbukti jalan, lalu dijaga tetap benar.
+
+- Menjalankan game: (belum diisi)
+- Menjalankan semua tes: (belum diisi)
+- Menjalankan satu file tes: (belum diisi)
+- Mengambil screenshot otomatis sebuah scene: (belum diisi)
+- Ekspor build Windows: (belum diisi)
+
+## Teknologi
+
+- Godot 4 versi stabil terbaru dengan GDScript dan static typing. Tanpa C# dan tanpa plugin berbayar.
+- 2D dengan sudut pandang 3/4 dari atas. Karakter pixel art 32×32, resolusi dasar 640×360, skala integer, filter nearest.
+- Tes logika memakai GUT. Target awal PC Windows.
+
+## Cara kerja
+
+- Satu fase per sesi lewat `/fase <nomor>`. Jangan melompati fase dan jangan mengerjakan fase berikutnya tanpa diminta.
+- Bukti dulu, baru bilang selesai. Tunjukkan perintah tes dan output-nya. Untuk perubahan visual, ambil screenshot otomatis lalu lihat hasilnya.
+- Commit kecil untuk setiap langkah yang lolos tes, dengan pesan commit berbahasa Indonesia.
+- Keputusan desain di GDD tidak diubah tanpa bertanya. Kalau ada yang ambigu atau bertentangan, tanya dulu.
+- Semua angka tuning (kecepatan, damage, jendela ketukan, jeda) dikumpulkan di Resource atau file konstanta, tidak tersebar di kode. Angka di ROADMAP hanya titik awal.
+- Konten (senjata, berkah, musuh, ruangan, dialog, entri buku) dibuat data-driven, jadi bisa diubah tanpa menyentuh kode logika.
+- Aset sementara cukup bentuk sederhana dengan kode warna genderuwo (merah, kuning, hitam, putih, hijau). Pixel art final dan rekaman gamelan asli dibuat terpisah, jadi jangan habiskan waktu untuk aset final.
+
+## Penulisan teks game
+
+- Bahasa Indonesia dengan bumbu bahasa Jawa secukupnya. Semua teks lewat sistem terjemahan Godot sejak awal.
+- Dialog dan candaan harus mengalir seperti obrolan orang sungguhan, tidak terkesan buatan AI. Hindari kalimat yang terlalu rapi, deretan tiga hal yang serba seimbang, kata-kata motivasi, dan lelucon yang menjelaskan dirinya sendiri. Lebih baik pendek, spesifik, dan sesekali menggantung.
+- Humor hanya ada di pinggir: pendopo, Pak Ronda, Genderuwo Hitam dan Kuning, gosip warga, dan mulut pedas Perot. Malam kematian Perot, Tumpi, dan Mayangkoro selalu serius.
+- Semua teks baru ditandai DRAF sampai direview.
+
+## Aturan budaya
+
+- Eyang Palang (Raden Ngabehi Lo Prawirodipuro) punya keturunan nyata. Dia tetap berwibawa, menyimpan rahasia karena sayang, dan tidak pernah jadi boss atau tokoh jahat.
+- Tokoh yang dihormati warga, seperti Mbah Buyut Cili, hanya muncul sebagai pelindung.
+- Bentuk mulut Roro Perot tidak pernah jadi bahan ejekan. "Perot" diwujudkan sebagai raut mengejek dan mulut pedasnya.
+- Setiap entri buku catatan Tumpi menandai mana fakta budaya dan mana fiksi game. Fakta budaya baru harus punya sumber. Kalau ragu, catat di `docs/CEK-BUDAYA.md`.
+
+## Istilah
+
+Run = satu malam ritual. Berkah = boon. Topeng = keepsake. Aspect = varian senjata. Buku catatan Tumpi = codex. Kaca Benggala = upgrade permanen. Restu Eyang = mode bantuan. Malam Suro = mode sulit. Dung = serangan berat di ketukan kuat. Krek = serangan cepat di sela ketukan.

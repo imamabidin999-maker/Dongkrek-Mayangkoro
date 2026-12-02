@@ -1,0 +1,21 @@
+# Godot
+.godot/
+.import/
+*.translation
+export_credentials.cfg
+*.tmp
+mono_crash.*.json
+
+# Hasil build dan alat bukti
+build/
+.screens/
+
+# Python (alat pembuat aset)
+__pycache__/
+*.pyc
+.venv/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini

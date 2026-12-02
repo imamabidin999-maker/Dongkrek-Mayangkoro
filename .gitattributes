@@ -1,0 +1,9 @@
+# Normalisasi akhir baris supaya aman dipakai di Windows dan Linux
+* text=auto eol=lf
+
+*.png binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.otf binary
+*.exe binary
