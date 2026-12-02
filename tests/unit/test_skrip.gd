@@ -6,7 +6,7 @@ extends GutTest
 ## akhirnya tetap "lulus". Tes ini memuat semua skrip di luar addons/,
 ## jadi kesalahan seperti itu membuat seluruh rangkaian tes gagal.
 
-const FOLDER: Array[String] = ["res://autoload", "res://scenes", "res://tests", "res://tools/godot"]
+const FOLDER: Array[String] = ["res://autoload", "res://scenes", "res://scripts", "res://tests", "res://tools/godot"]
 
 
 func test_semua_skrip_proyek_bisa_dikompilasi() -> void:
@@ -23,16 +23,16 @@ func test_semua_skrip_proyek_bisa_dikompilasi() -> void:
 
 
 func test_semua_scene_punya_uid() -> void:
-	# Scene tulis tangan tanpa UID akan diubah editor saat pertama disimpan.
+	# Scene dan resource tulis tangan tanpa UID akan diubah editor saat pertama disimpan.
 	# Perbaikannya: godot --headless --path . -s res://tools/godot/rapikan_scene.gd
 	var tanpa_uid: Array[String] = []
 	# Dibaca langsung dari baris pertama file, karena ResourceLoader.get_resource_uid
 	# bisa mengambil UID dari cache Godot walaupun file-nya sendiri belum punya UID.
-	for path: String in _cari("res://scenes", ".tscn"):
+	for path: String in _cari("res://scenes", ".tscn") + _cari("res://data", ".tres"):
 		var baris_pertama: String = FileAccess.get_file_as_string(path).get_slice("\n", 0)
 		if not baris_pertama.contains("uid=\"uid://"):
 			tanpa_uid.append(path)
-	assert_eq(tanpa_uid.size(), 0, "scene tanpa UID: " + ", ".join(tanpa_uid))
+	assert_eq(tanpa_uid.size(), 0, "scene atau resource tanpa UID: " + ", ".join(tanpa_uid))
 
 
 func _cari_skrip(folder: String) -> Array[String]:
