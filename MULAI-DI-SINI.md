@@ -14,15 +14,25 @@ Paket ini menyiapkan proyek Dongkrek: Mayangkoro supaya bisa dikerjakan bersama 
 
 ## Persiapan (cukup sekali)
 
-1. Pasang Godot 4 versi stabil terbaru, Git, dan Claude Code.
+1. Pasang Godot 4.7.2 (atau rilis 4.7.x yang lebih baru), Git, dan Claude Code. Proyek ini memakai fitur Godot 4.7, jadi versi yang lebih lama tidak disarankan.
 2. Buat folder proyek, misalnya `dongkrek-mayangkoro`, lalu salin seluruh isi paket ini ke dalamnya. Folder `.claude` termasuk folder tersembunyi, jadi pastikan ikut tersalin.
-3. Buka dokumen konsep "Dongkrek: Mayangkoro – Dokumen Konsep Game", ekspor ke Markdown, lalu simpan sebagai `docs/GDD.md`. Claude Code memakai file ini sebagai acuan desain. Kalau nanti dokumennya kamu ubah, ekspor ulang supaya isinya tetap sama.
+3. Dokumen konsep sudah diekspor ke `docs/GDD.md`, dan Claude Code memakai file ini sebagai acuan desain. Kalau nanti dokumen konsepnya kamu ubah, ekspor ulang ke file yang sama supaya isinya tetap sinkron.
 4. Kalau ingin membuat ulang gambar atau musik di komputermu sendiri, pasang Python 3, jalankan `pip install numpy scipy pillow`, dan pasang ffmpeg. Langkah ini tidak wajib untuk memainkan game.
 5. Buka terminal di folder proyek, jalankan `claude`, lalu ketik:
 
 ```
 /fase 0
 ```
+
+## Kalau memakai Claude Code di cloud (aplikasi Claude)
+
+Setiap sesi cloud dimulai dari mesin kosong, jadi Godot perlu dipasang lagi. Awali sesi baru dengan prompt ini, lalu lanjutkan seperti biasa dengan `/fase <nomor>`:
+
+```
+Tambahkan repo godotengine/godot-builds dan bitwes/Gut (hanya baca), lalu jalankan bash tools/pasang_alat_cloud.sh dan baca docs/PROGRESS.md.
+```
+
+Skrip itu memasang Godot 4.7.2 resmi (dicek checksum-nya), export template, layar virtual untuk screenshot, dan paket Python untuk skrip aset. Kalau kamu bekerja di komputer sendiri, skrip ini tidak diperlukan.
 
 ## Siklus setiap fase
 

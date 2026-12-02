@@ -12,19 +12,21 @@ Game action roguelite 2D ala Hades, berlatar ritual Dongkrek di Mejayan, Madiun.
 
 Bagian ini diisi di Fase 0 dengan perintah yang sudah terbukti jalan, lalu dijaga tetap benar. Semua perintah dijalankan dari akar repo. Di Windows, ganti `godot` dengan path ke `Godot_v4.7.2-stable_win64_console.exe`.
 
+- Menyiapkan alat di sesi cloud Linux (Godot 4.7.2 dengan cek SHA512, export template, Xvfb, paket Python): `bash tools/pasang_alat_cloud.sh`. Repo godotengine/godot-builds harus bisa dibaca dulu (add_repo, hanya baca). Aman dijalankan berulang.
 - Impor aset (wajib sekali setelah clone, dan setelah menambah atau mengubah aset): `godot --headless --path . --import`
 - Menjalankan game: `godot --path .`
-- Menjalankan semua tes: `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` (exit code 0 kalau semua lulus, 1 kalau ada yang gagal)
+- Menjalankan semua tes: `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` (exit code 0 kalau semua lulus, 1 kalau ada yang gagal). Di PowerShell bawaan Windows yang belum mendukung `&&`, jalankan kedua perintah satu per satu. GUT melewati file tes yang gagal dikompilasi tanpa membuatnya gagal, jadi `tests/unit/test_skrip.gd` memuat semua skrip proyek dan gagal kalau ada yang rusak.
 - Menjalankan satu file tes: `godot --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_proyek.gd -gexit` (`-gconfig=` wajib, kalau tidak semua tes ikut jalan)
 - Mengambil screenshot otomatis sebuah scene: `godot --path . --audio-driver Dummy -s res://tools/godot/tangkap_layar.gd -- --scene=res://scenes/utama/utama.tscn --detik=1 --keluar=.screens/utama.png`. Di Linux tanpa layar (lingkungan cloud), awali dengan `xvfb-run -a -s "-screen 0 1280x720x24"`. Hasilnya PNG 640x360.
-- Ekspor build Windows: `godot --headless --path . --export-release "Windows Desktop" build/windows/DongkrekMayangkoro.exe` (butuh export template 4.7.2 terpasang)
+- Ekspor build Windows: `mkdir -p build/windows && godot --headless --path . --export-release "Windows Desktop" build/windows/DongkrekMayangkoro.exe` (butuh export template 4.7.2 terpasang). Folder tujuannya harus sudah ada. Di Windows, buat dulu dengan `mkdir build\windows`.
 - Menulis ulang input map setelah daftar aksi diubah: `godot --headless --path . -s res://tools/godot/atur_input.gd`
+- Memberi UID pada scene yang ditulis tangan (lalu jalankan impor): `godot --headless --path . -s res://tools/godot/rapikan_scene.gd`. Tes `test_semua_scene_punya_uid` mengingatkan kalau lupa.
 - Membuat ulang semua gambar: `python3 tools/art/buat_aset.py`
 - Membuat ulang musik dan efek bunyi: `python3 tools/audio/buat_audio.py` (tambahkan `--stem` untuk menyimpan stem per kelompok instrumen di `.screens/stem/`)
 
 ## Teknologi
 
-- Godot 4 versi stabil terbaru dengan GDScript dan static typing. Tanpa C# dan tanpa plugin berbayar.
+- Godot 4.7.2 (atau rilis 4.7.x yang lebih baru) dengan GDScript dan static typing. Tanpa C# dan tanpa plugin berbayar. Static typing dipaksa: deklarasi tanpa tipe dianggap error.
 - 2D dengan sudut pandang 3/4 dari atas. Karakter pixel art 32×32, resolusi dasar 640×360, skala integer, filter nearest.
 - Tes logika memakai GUT. Target awal PC Windows.
 - Alat pembuat aset: Python 3 dengan numpy, scipy, dan Pillow, ditambah ffmpeg yang mendukung libvorbis.
