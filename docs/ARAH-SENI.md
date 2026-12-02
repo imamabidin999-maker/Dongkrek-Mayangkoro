@@ -17,7 +17,7 @@ Mockup di atas hanya gambar contoh, belum diambil dari game. Pencahayaannya meni
 - Resolusi dasar 640×360, skala integer, filter nearest.
 - Perot dan warga 32×32. Genderuwo 64×64. Musuh kecil sekitar 24×24. Ubin 16×16.
 - Sudut pandang 3/4 dari atas. Kepala dibuat agak besar supaya ekspresi terbaca di ukuran kecil.
-- Perot bergerak ke 8 arah. Lima pose digambar tangan (depan, serong depan, samping, serong belakang, belakang), dan tiga arah ke kiri dicerminkan. Akibat pencerminan, keris tampak di tangan kiri saat Perot menghadap kiri. Kalau nanti mengganggu, ketiga arah itu bisa digambar sendiri.
+- Perot bergerak ke 8 arah, dan setiap arah punya gambar sendiri. Tiga arah ke kiri disusun dari cerminan arah kanan, lalu keris dan mawar dipindah supaya keris selalu di tangan kanan dan mawar di sisi kiri kepala. Kalau tangan kanannya ada di sisi yang jauh dari kamera, kerisnya sebagian tertutup badan.
 - Lembar sprite Perot berisi 8 baris arah (bawah, bawah_kanan, kanan, atas_kanan, atas, atas_kiri, kiri, bawah_kiri) dan 6 kolom (diam, jalan 4 frame, dash). Urutannya dicatat di `assets/art/karakter/perot.json`.
 - Setiap karakter punya bayangan elips di bawah kaki. Titik kaki sprite 32×32 ada di (16, 29), dan angka ini dipakai untuk posisi di game.
 
@@ -30,7 +30,7 @@ Mockup di atas hanya gambar contoh, belum diambil dari game. Pencahayaannya meni
 
 ### Tokoh
 
-- **Roro Perot.** Kebaya putih (mengacu ke sebutan Wewe Putih di kajian UNS), rambut hitam panjang terurai, setangkai mawar merah di rambut, sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan. Ciri "perot" diwujudkan lewat senyum miring yang mengejek, bukan lewat bentuk mulut. Di tampak samping, wajah tetap berada di dalam bulatan kepala dengan hidung hanya satu piksel, supaya tidak terlihat menjorok ke depan (perbandingannya ada di `docs/gambar/perot-samping-sebelum-sesudah.png`). Saat dash, kepala condong satu piksel, rambut tertinggal di belakang, dan Perot meninggalkan bayangan pucat seperti wewe.
+- **Roro Perot.** Kebaya putih (mengacu ke sebutan Wewe Putih di kajian UNS), rambut hitam panjang terurai, setangkai mawar merah di rambut, sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan. Ciri "perot" diwujudkan lewat senyum miring yang mengejek, bukan lewat bentuk mulut. Di tampak samping, wajah tetap berada di dalam bulatan kepala dengan hidung hanya satu piksel, supaya tidak terlihat menjorok ke depan (perbandingannya ada di `docs/gambar/perot-samping-sebelum-sesudah.png`). Saat dash, kepala condong satu piksel, rambut tertinggal di belakang, dan Perot meninggalkan bayangan pucat seperti wewe. Di game, bayangan itu berupa siluet pucat yang memudar dalam 0,2 detik (`scripts/grafis/siluet.gdshader`).
 - **Lima genderuwo.** Wajahnya berupa topeng 24×20 piksel dengan ciri topeng Dongkrek: mata bulat melotot, hidung besar, taring, alis tebal, dan rambut gimbal di sekeliling topeng. Badannya berbulu dengan bentuk dasar yang sama. Warna, raut, pose, dan atributnya mengikuti peran masing-masing di GDD:
   - Merah, boss area pertama (amarah): alis menukik, taring terbuka, kedua lengan terangkat, mata menyala, dan percik api di sekitarnya.
   - Kuning, boss area kedua sekaligus juru rayu kekuatan berkutuk (supiyah): mata licik melirik, seringai, kalung koin emas, dan tangan yang menjulurkan seikat padi emas berkilau. Padi itu juga memberi petunjuk ke ilusi padi emas di pertarungannya.
@@ -43,6 +43,7 @@ Mockup di atas hanya gambar contoh, belum diambil dari game. Pencahayaannya meni
 ### Lingkungan dan antarmuka
 
 - Kampung Mejayan: tanah gelap, jalan desa, rumput, dinding gedhek, pagar bambu, rumah limasan bergenteng dengan jendela yang menyala, pohon beringin, oncor bambu, dan kelopak mawar yang ditabur di perempatan.
+- Dinding di ubin: kalau di bawahnya lantai, yang tampak sisi anyaman gedhek. Kalau di bawahnya masih dinding, yang tampak bagian atasnya yang berkayu. Aturan ini dipakai `scripts/dunia/ubin_ruangan.gd`.
 - Penanda ketukan berupa kunang-kunang 8×8 dengan 4 frame. Frame 0 jatuh tepat di ketukan, lalu meredup sampai ketukan berikutnya.
 - Ikon berkah kendang, gong, dan korek. Ikon korek mengikuti deskripsi sumber: kayu persegi dengan tangkai bergerigi.
 
