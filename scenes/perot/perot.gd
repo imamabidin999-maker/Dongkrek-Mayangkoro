@@ -12,6 +12,7 @@ signal dash_selesai
 var dash: PengaturDash
 ## Arah hadap terakhir (vektor satuan). Dipakai tampilan, dan jadi arah dash saat diam.
 var arah_hadap: Vector2 = Vector2.DOWN
+var _arah: ArahHadap = ArahHadap.new()
 
 ## Untuk tes: kalau true, input dibaca dari dua variabel di bawah, bukan dari tombol.
 var pakai_input_tes: bool = false
@@ -66,26 +67,47 @@ func atur_batas_kamera(batas: Rect2i) -> void:
 
 
 func _langkah(delta: float, arah_input: Vector2, tekan_dash: bool) -> void:
-	if not arah_input.is_zero_approx():
-		arah_hadap = arah_input.normalized()
+	# Selama dash, arah hadap dikunci ke arah dash walau tombol arah lain ditekan.
+	if not dash.sedang_dash():
+		arah_hadap = _arah.perbarui(arah_input, delta, tuning.waktu_tahan_diagonal)
 	if tekan_dash:
 		var arah_dash: Vector2 = arah_hadap if arah_input.is_zero_approx() else arah_input
 		if dash.minta(arah_dash):
 			_mulai_dash()
 	if dash.sedang_dash():
-		velocity = dash.kecepatan()
+		velocity = dash.kecepatan(delta)
+		_koreksi_sudut(velocity * delta)
 	else:
 		velocity = GerakJalan.hitung(velocity, arah_input, delta, tuning)
 	move_and_slide()
 	var tadi_dash: bool = dash.sedang_dash()
-	if dash.perbarui(delta):
+	var dari_antrean: bool = dash.perbarui(delta, arah_input)
+	if tadi_dash and (dari_antrean or not dash.sedang_dash()):
+		dash_selesai.emit()
+	if dari_antrean:
 		_mulai_dash()
 	elif tadi_dash and not dash.sedang_dash():
 		# Selesai dash langsung kembali ke kecepatan jalan, tanpa meluncur.
 		velocity = arah_input.limit_length(1.0) * tuning.kecepatan
-		dash_selesai.emit()
+
+
+## Kalau gerak dash satu langkah ini akan menabrak, coba geser sedikit ke samping
+## (paling jauh dash_koreksi_sudut piksel) supaya Perot meluncur melewati sudut.
+## Dinding yang ditabrak hampir tegak lurus tetap menghentikan dash, karena tidak
+## ada geseran kecil yang membuat jalannya bebas.
+func _koreksi_sudut(gerak: Vector2) -> void:
+	if gerak.is_zero_approx() or not test_move(global_transform, gerak):
+		return
+	var samping: Vector2 = gerak.orthogonal().normalized()
+	for jarak: int in range(1, int(tuning.dash_koreksi_sudut) + 1):
+		for tanda: float in [1.0, -1.0]:
+			var geser: Vector2 = samping * float(jarak) * tanda
+			if not test_move(global_transform, geser) and not test_move(global_transform.translated(geser), gerak):
+				global_position += geser
+				return
 
 
 func _mulai_dash() -> void:
 	arah_hadap = dash.arah
+	_arah.atur(dash.arah)
 	dash_dimulai.emit(dash.arah)

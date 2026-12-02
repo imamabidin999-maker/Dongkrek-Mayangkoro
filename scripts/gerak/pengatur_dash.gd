@@ -39,9 +39,14 @@ func bisa_dash() -> bool:
 	return jatah > 0 and not sedang_dash()
 
 
-## Kecepatan badan selama dash. Nol kalau tidak sedang dash.
-func kecepatan() -> Vector2:
-	return arah * tuning.kecepatan_dash() if sedang_dash() else Vector2.ZERO
+## Kecepatan badan untuk satu langkah sepanjang `delta` selama dash. Langkah
+## terakhir diperpendek, jadi jarak totalnya tepat dash_jarak walau durasinya
+## bukan kelipatan panjang frame. Nol kalau tidak sedang dash.
+func kecepatan(delta: float) -> Vector2:
+	if not sedang_dash():
+		return Vector2.ZERO
+	var porsi: float = 1.0 if delta <= 0.0 else minf(1.0, _sisa_gerak / delta)
+	return arah * tuning.kecepatan_dash() * porsi
 
 
 ## Minta dash ke arah tertentu. Mengembalikan true kalau dash langsung dimulai.
@@ -57,7 +62,9 @@ func minta(arah_dash: Vector2) -> bool:
 
 
 ## Majukan waktu. Mengembalikan true kalau dash baru dimulai dari antrean.
-func perbarui(delta: float) -> bool:
+## Dash dari antrean memakai `arah_sekarang` (input saat itu) kalau ada, kalau
+## tidak memakai arah saat tombol ditekan.
+func perbarui(delta: float, arah_sekarang: Vector2 = Vector2.ZERO) -> bool:
 	_sisa_kebal = maxf(0.0, _sisa_kebal - delta)
 	if sedang_dash():
 		_sisa_gerak -= delta
@@ -69,7 +76,9 @@ func perbarui(delta: float) -> bool:
 		_sisa_jeda = tuning.dash_jeda
 		var ada_antrean: bool = _sisa_antrean > EPS
 		_sisa_antrean = 0.0
-		return ada_antrean and _mulai(_arah_antrean)
+		if not ada_antrean:
+			return false
+		return _mulai(_arah_antrean if arah_sekarang.is_zero_approx() else arah_sekarang)
 	if jatah < tuning.dash_jumlah:
 		_sisa_jeda -= delta
 		if _sisa_jeda <= EPS:

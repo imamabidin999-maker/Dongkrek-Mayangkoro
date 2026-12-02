@@ -12,6 +12,8 @@ extends Resource
 @export var waktu_capai_kecepatan: float = 0.08
 ## Waktu dari kecepatan penuh sampai berhenti, dalam detik.
 @export var waktu_berhenti: float = 0.06
+## Arah diagonal ditahan selama ini kalau satu tombol dilepas lebih dulu, dalam detik.
+@export var waktu_tahan_diagonal: float = 0.1
 
 @export_group("Dash")
 ## Jarak satu dash kalau tidak terhalang, dalam piksel.
@@ -27,6 +29,9 @@ extends Resource
 ## Tombol dash yang ditekan saat dash masih berjalan disimpan selama ini, lalu
 ## dijalankan begitu dash selesai.
 @export var dash_antrean: float = 0.1
+## Saat dash menyerempet sudut, Perot digeser ke samping paling jauh sekian
+## piksel supaya lolos, tidak berhenti mendadak.
+@export var dash_koreksi_sudut: float = 4.0
 
 @export_group("Kamera")
 ## Kecepatan kamera menyusul Perot. Makin besar, makin rapat mengikuti.

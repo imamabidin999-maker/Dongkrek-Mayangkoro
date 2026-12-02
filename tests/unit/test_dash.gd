@@ -29,7 +29,7 @@ func test_dash_menempuh_jarak_penuh_dalam_durasinya() -> void:
 	var jarak: float = 0.0
 	var frame: int = 0
 	while d.sedang_dash():
-		jarak += d.kecepatan().length() * DT
+		jarak += d.kecepatan(DT).length() * DT
 		d.perbarui(DT)
 		frame += 1
 	assert_eq(frame, _frame(t.dash_durasi), "0,15 detik = 9 frame fisika")
@@ -58,7 +58,8 @@ func test_dua_dash_beruntun_lalu_dash_ketiga_ditolak() -> void:
 	assert_true(d.minta(Vector2.UP), "dash kedua langsung bisa setelah dash pertama selesai")
 	_maju_frame(_frame(t.dash_durasi))
 	assert_eq(d.jatah, 0, "jatah habis setelah dua dash")
-	assert_false(d.minta(Vector2.LEFT), "dash ketiga ditolak sebelum jeda selesai")
+	_maju_frame(3)
+	assert_false(d.minta(Vector2.LEFT), "dash ketiga ditolak selama jeda masih berjalan")
 
 
 func test_jatah_terisi_penuh_tepat_setelah_jeda_sejak_dash_terakhir_selesai() -> void:
@@ -111,7 +112,7 @@ func test_arah_dash_dinormalkan() -> void:
 	d.minta(Vector2(3, 4))
 	assert_almost_eq(d.arah.x, 0.6, 0.0001)
 	assert_almost_eq(d.arah.y, 0.8, 0.0001)
-	assert_almost_eq(d.kecepatan().length(), t.kecepatan_dash(), 0.001)
+	assert_almost_eq(d.kecepatan(DT).length(), t.kecepatan_dash(), 0.001)
 
 
 func test_file_tuning_sah() -> void:
@@ -123,3 +124,34 @@ func test_file_tuning_sah() -> void:
 	assert_gt(dari_file.dash_durasi, 0.0)
 	assert_gte(dari_file.dash_kebal, dari_file.dash_durasi, "kebal tidak boleh lebih singkat dari gerakan dash")
 	assert_gte(dari_file.dash_jumlah, 1)
+
+
+func test_jarak_dash_tepat_walau_durasi_bukan_kelipatan_frame() -> void:
+	for durasi: float in [0.12, 0.15, 0.16]:
+		t = TuningGerak.new()
+		t.dash_durasi = durasi
+		d = PengaturDash.new(t)
+		d.minta(Vector2.RIGHT)
+		var jarak: float = 0.0
+		while d.sedang_dash():
+			jarak += d.kecepatan(DT).length() * DT
+			d.perbarui(DT)
+		assert_almost_eq(jarak, t.dash_jarak, 0.01, "durasi %.2f detik tetap 80 piksel" % durasi)
+
+
+func test_dash_dari_antrean_memakai_arah_input_saat_dimulai() -> void:
+	d.minta(Vector2.RIGHT)
+	_maju_frame(_frame(t.dash_durasi) - 3)
+	d.minta(Vector2.UP)
+	d.perbarui(DT, Vector2.LEFT)
+	d.perbarui(DT, Vector2.LEFT)
+	assert_true(d.perbarui(DT, Vector2.LEFT), "dash dari antrean dimulai")
+	assert_eq(d.arah, Vector2.LEFT, "arah mengikuti input saat dash kedua benar-benar dimulai")
+
+
+func test_dash_dari_antrean_tanpa_input_memakai_arah_saat_ditekan() -> void:
+	d.minta(Vector2.RIGHT)
+	_maju_frame(_frame(t.dash_durasi) - 3)
+	d.minta(Vector2.UP)
+	_maju_frame(3)
+	assert_eq(d.arah, Vector2.UP)

@@ -131,9 +131,81 @@ func test_kamera_mengikuti_tapi_tidak_melewati_tepi_ruangan() -> void:
 	p.kamera.make_current()
 	await wait_physics_frames(5)
 	var pusat_awal: Vector2 = p.kamera.get_screen_center_position()
-	p.global_position = Vector2(900, 300)
+	var lebar_ruang: float = DenahRuangan.dari_file(PATH_DENAH).ukuran_piksel().x
+	var tujuan_x: float = minf(700.0, lebar_ruang - 320.0)
+	p.global_position = Vector2(700, pusat_awal.y)
+	await wait_physics_frames(3)
+	var pusat_sebentar: Vector2 = p.kamera.get_screen_center_position()
+	assert_gt(pusat_sebentar.x, pusat_awal.x + 1.0, "kamera mulai menyusul")
+	assert_lt(pusat_sebentar.x, tujuan_x - 1.0, "kamera menyusul pelan, tidak langsung melompat")
 	await wait_physics_frames(90)
 	var pusat: Vector2 = p.kamera.get_screen_center_position()
-	var lebar_ruang: float = DenahRuangan.dari_file(PATH_DENAH).ukuran_piksel().x
-	assert_gt(pusat.x, pusat_awal.x, "kamera ikut bergeser ke kanan")
-	assert_lte(pusat.x, lebar_ruang - 320.0 + 0.5, "kamera berhenti di tepi kanan ruangan")
+	assert_almost_eq(pusat.x, tujuan_x, 2.0, "kamera akhirnya sampai di Perot")
+	p.global_position = Vector2(lebar_ruang - 30.0, pusat_awal.y)
+	await wait_physics_frames(120)
+	assert_lte(p.kamera.get_screen_center_position().x, lebar_ruang - 320.0 + 0.5,
+		"kamera berhenti di tepi kanan ruangan")
+
+
+func test_arah_hadap_tidak_berbalik_selama_dash() -> void:
+	await wait_physics_frames(2)
+	await _dash(perot, Vector2.RIGHT)
+	perot.arah_input_tes = Vector2.LEFT
+	await wait_physics_frames(4)
+	assert_true(perot.sedang_dash(), "masih dash")
+	assert_eq(perot.arah_hadap, Vector2.RIGHT, "tetap menghadap arah dash walau tombol kiri ditekan")
+	perot.arah_input_tes = Vector2.ZERO
+
+
+func test_dash_tanpa_input_setelah_jalan_diagonal_tetap_diagonal() -> void:
+	await wait_physics_frames(2)
+	perot.arah_input_tes = Vector2(1, 1).normalized()
+	await wait_physics_frames(10)
+	perot.arah_input_tes = Vector2.RIGHT
+	await wait_physics_frames(2)
+	perot.arah_input_tes = Vector2.ZERO
+	await wait_physics_frames(10)
+	var awal: Vector2 = perot.global_position
+	perot.dash_tes = true
+	await wait_physics_frames(20)
+	var geser: Vector2 = perot.global_position - awal
+	assert_almost_eq(geser.x, geser.y, 1.0, "dash ke arah diagonal terakhir")
+	assert_gt(geser.y, 40.0)
+
+
+func test_dash_menyerempet_sudut_tidak_berhenti_mendadak() -> void:
+	# Kaki Perot (jari-jari 5) di y=500, sudut kiri atas balok di (520, 504): beririsan 1 piksel.
+	# Dash sedikit menurun (10 derajat) dulu tertahan setelah sekitar 15 piksel.
+	_dinding(Rect2(520, 504, 40, 40))
+	await wait_physics_frames(2)
+	var awal: Vector2 = perot.global_position
+	await _dash(perot, Vector2.RIGHT.rotated(deg_to_rad(10.0)))
+	await wait_physics_frames(20)
+	assert_gt(perot.global_position.distance_to(awal), 70.0, "dash meluncur melewati sudut, tidak tertahan")
+	assert_lt(perot.global_position.y, 504.0 + 0.1, "tetap di atas balok, tidak menembus")
+
+
+func test_dash_beruntun_dari_antrean_memancarkan_sinyal_selesai_dan_mulai() -> void:
+	watch_signals(perot)
+	await wait_physics_frames(2)
+	await _dash(perot, Vector2.RIGHT)
+	await wait_physics_frames(5)
+	perot.dash_tes = true
+	await wait_physics_frames(30)
+	assert_signal_emit_count(perot, "dash_dimulai", 2)
+	assert_signal_emit_count(perot, "dash_selesai", 2)
+
+
+func test_dash_menurun_ke_balok_tidak_berhenti_mati_dan_tidak_menembus() -> void:
+	# Menurun 15 derajat ke dekat sudut balok. Dengan aturan bawaan Godot, dash ini
+	# berhenti mati setelah sekitar 15 piksel.
+	var balok := Rect2(520, 504, 40, 40)
+	_dinding(balok)
+	await wait_physics_frames(2)
+	var awal: Vector2 = perot.global_position
+	await _dash(perot, Vector2.RIGHT.rotated(deg_to_rad(15.0)))
+	await wait_physics_frames(20)
+	var p: Vector2 = perot.global_position
+	assert_gt(p.distance_to(awal), 20.0, "dash tetap bergerak setelah menyentuh balok")
+	var titik_terdekat := Vector2(clampf(p.x, balok.position.x, balok.end.x), clampf(p.y, balok.position.y, balok.end.y))
+	assert_gt(p.distance_to(titik_terdekat), JARI_JARI_KAKI - 0.1, "kaki Perot tidak masuk ke dalam balok")
