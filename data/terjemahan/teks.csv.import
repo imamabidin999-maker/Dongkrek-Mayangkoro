@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cp54l68jnpe2b"
+
+[deps]
+
+files=["res://data/terjemahan/teks.id.translation", "res://data/terjemahan/teks.en.translation"]
+
+source_file="res://data/terjemahan/teks.csv"
+dest_files=["res://data/terjemahan/teks.id.translation", "res://data/terjemahan/teks.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

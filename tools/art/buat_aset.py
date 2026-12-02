@@ -95,6 +95,20 @@ def ekspor_lain() -> None:
     px.simpan(ubin.ikon_kendang(), ASET / "ui" / "berkah_kendang.png")
     px.simpan(ubin.ikon_gong(), ASET / "ui" / "berkah_gong.png")
     px.simpan(ubin.ikon_korek(), ASET / "ui" / "berkah_korek.png")
+    px.simpan(ikon_game(), ASET / "ikon" / "ikon_game.png")
+
+
+def ikon_game() -> np.ndarray:
+    """Ikon jendela dan file .exe: wajah Perot di bingkai emas, 32x32 diperbesar 4x."""
+    dasar = px.latar(32, 32, "malam_1")
+    yy, xx = np.mgrid[0:32, 0:32]
+    lingkar = (xx - 15.5) ** 2 + (yy - 15.5) ** 2
+    dasar[lingkar > 15.5 ** 2] = 0
+    dasar[(lingkar <= 15.5 ** 2) & (lingkar > 14 ** 2)] = rgba("kuning_1")
+    wajah = perot.jadi(perot.DEPAN_DIAM, bayang=False)[1:24, 4:28]
+    dasar = px.tempel(dasar, wajah, 4, 6)
+    dasar[lingkar > 15.5 ** 2] = 0
+    return px.perbesar(dasar, 4)
 
 
 # ---------------------------------------------------------------- mockup

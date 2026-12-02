@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[node name="Utama" type="Node2D"]
+
+[node name="Latar" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.09019608, 0.101960786, 0.19215687, 1)
+
+[node name="Judul" type="Label" parent="."]
+offset_top = 150.0
+offset_right = 640.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.95686275, 0.9372549, 0.84705883, 1)
+text = "JUDUL_GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subjudul" type="Label" parent="."]
+offset_top = 180.0
+offset_right = 640.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.7176471, 0.7490196, 0.8156863, 1)
+theme_override_font_sizes/font_size = 12
+text = "SUBJUDUL_FONDASI"
+horizontal_alignment = 1
+vertical_alignment = 1
