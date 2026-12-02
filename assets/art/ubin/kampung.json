@@ -1,0 +1,18 @@
+{
+  "ukuran_ubin": 16,
+  "urutan": [
+    "tanah_0",
+    "tanah_1",
+    "tanah_2",
+    "jalan_0",
+    "jalan_1",
+    "rumput_0",
+    "rumput_1",
+    "gedhek",
+    "atap_dinding",
+    "pagar_bambu",
+    "batu",
+    "semak"
+  ],
+  "kolom": 9
+}

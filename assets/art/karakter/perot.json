@@ -1,0 +1,40 @@
+{
+  "ukuran_frame": [
+    32,
+    32
+  ],
+  "titik_kaki": [
+    16,
+    29
+  ],
+  "baris": {
+    "depan": 0,
+    "samping": 1,
+    "belakang": 2
+  },
+  "animasi": {
+    "diam": {
+      "kolom": [
+        0
+      ],
+      "fps": 1
+    },
+    "jalan": {
+      "kolom": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fps": 8
+    },
+    "dash": {
+      "kolom": [
+        5
+      ],
+      "fps": 1,
+      "hanya_baris": "samping"
+    }
+  },
+  "catatan": "Menghadap kiri = baris samping dicerminkan. Dibuat oleh tools/art/buat_aset.py."
+}
