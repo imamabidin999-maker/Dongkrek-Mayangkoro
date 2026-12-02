@@ -4,6 +4,15 @@ Roadmap ini dikerjakan berurutan, satu fase per sesi, lewat `/fase <nomor>`. Set
 
 Tahap 1 menghasilkan versi awal yang bisa dimainkan dari awal sampai mengalahkan boss pertama. Tahap 2 mengembangkannya jadi game lengkap.
 
+## Jalur aset
+
+Pixel art dan musik gamelan dikerjakan Claude lewat skrip (`tools/art/` dan `tools/audio/`), jadi tidak perlu menunggu Fase 21. Aturannya:
+
+- Arah visual dan musik di `docs/ARAH-SENI.md` disetujui dulu sebelum aset dibuat dalam jumlah banyak.
+- Setelah disetujui, aset untuk tiap fase dibuat di fase itu juga, setelah logikanya lolos tes. Pembagiannya: Fase 1 animasi lengkap Perot dan ubin ruang uji. Fase 2 lagu Kampung Mejayan dipakai Conductor, dilengkapi bunyi dung dan krek. Fase 3 efek sabetan, tusukan, dan boneka latihan. Fase 4 lima musuh. Fase 5 ubin dan properti Kampung Mejayan serta ikon hadiah. Fase 6 ikon berkah. Fase 7 animasi Genderuwo Merah dan musik boss tiga tempo. Fase 8 pendopo, Eyang Palang, Pak Ronda, dan Kaca Benggala. Fase 10 tampilan buku catatan. Fase 11 tampilan menu.
+- Fase 21 menjadi putaran poles: merapikan semua aset, membuat cutscene siluet tari topeng, dan menyeimbangkan ulang musik.
+- Musik dan pola tabuhan adalah interpretasi sintesis, bukan rekaman tabuhan asli. Kalau rekaman bersama sanggar nanti memungkinkan, rekamannya bisa menggantikan hasil sintesis di Fase 21.
+
 ---
 
 ## Tahap 1: Versi awal (Kampung Mejayan)
@@ -229,9 +238,10 @@ Fase di tahap ini lebih besar. Kalau terasa terlalu besar, minta Claude memecahn
 ### Fase 20: Malam Suro
 - Mode sulit berisi tantangan tambahan yang dipilih pemain, dengan hadiah lebih besar.
 
-### Fase 21: Aset dan musik final
-- Mengganti placeholder dengan pixel art final dan rekaman gamelan asli yang sudah disiapkan, tanpa mengubah logika.
+### Fase 21: Poles aset dan musik
+- Merapikan semua pixel art dan musik dari pipeline, lalu mengganti placeholder yang tersisa, tanpa mengubah logika.
 - Cutscene kilas balik berupa siluet tari topeng tanpa kata.
+- Kalau sudah ada rekaman gamelan asli bersama sanggar, rekaman itu menggantikan musik sintesis di fase ini.
 
 ### Fase 22: Rilis
 - Optimasi, ekspor final, uji di beberapa PC, dan bahan halaman toko: deskripsi, daftar fitur, dan catatan budaya.

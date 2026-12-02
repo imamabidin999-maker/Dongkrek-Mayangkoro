@@ -70,7 +70,8 @@ def periksa_kisi(lagu) -> None:
     spl = lagu.sampel_per_langkah
     for p in lagu.peristiwa:
         if p.trek == "bedug":
-            assert p.langkah % 4 == 0, f"bedug di luar ketukan: langkah {p.langkah}"
+            # langkah 0 dan 8 dalam birama 16 langkah = ketukan 1 dan 3
+            assert p.langkah % 8 == 0, f"bedug di luar ketukan 1/3: langkah {p.langkah}"
         if p.trek == "korek" and p.kuat > 0.7:
             assert p.langkah % 4 == 2, f"korek utama di luar sela ketukan: langkah {p.langkah}"
         posisi = round(p.langkah * spl)

@@ -9,13 +9,16 @@ Paket ini menyiapkan proyek Dongkrek: Mayangkoro supaya bisa dikerjakan bersama 
 - `docs/PROGRESS.md` adalah catatan progres yang diperbarui Claude di akhir setiap fase.
 - `docs/CEK-BUDAYA.md` berisi hal budaya yang perlu kamu tanyakan ke sanggar.
 - `.claude/skills/fase/SKILL.md` adalah perintah `/fase` untuk menjalankan satu fase.
+- `docs/ARAH-SENI.md` berisi arah pixel art dan musik, lengkap dengan lembar gaya dan mockup layar di `docs/gambar/`.
+- `tools/art/` dan `tools/audio/` berisi skrip yang membuat semua gambar dan musik di `assets/`.
 
 ## Persiapan (cukup sekali)
 
 1. Pasang Godot 4 versi stabil terbaru, Git, dan Claude Code.
 2. Buat folder proyek, misalnya `dongkrek-mayangkoro`, lalu salin seluruh isi paket ini ke dalamnya. Folder `.claude` termasuk folder tersembunyi, jadi pastikan ikut tersalin.
 3. Buka dokumen konsep "Dongkrek: Mayangkoro – Dokumen Konsep Game", ekspor ke Markdown, lalu simpan sebagai `docs/GDD.md`. Claude Code memakai file ini sebagai acuan desain. Kalau nanti dokumennya kamu ubah, ekspor ulang supaya isinya tetap sama.
-4. Buka terminal di folder proyek, jalankan `claude`, lalu ketik:
+4. Kalau ingin membuat ulang gambar atau musik di komputermu sendiri, pasang Python 3, jalankan `pip install numpy scipy pillow`, dan pasang ffmpeg. Langkah ini tidak wajib untuk memainkan game.
+5. Buka terminal di folder proyek, jalankan `claude`, lalu ketik:
 
 ```
 /fase 0
@@ -46,10 +49,16 @@ Memperbaiki bug:
 Saat [Perot dash di pojok ruangan], terjadi [Perot menembus dinding]. Tulis tes yang mereproduksi masalah ini dulu, baru perbaiki, lalu tunjukkan tesnya lulus.
 ```
 
-Memasukkan aset final:
+Merevisi gambar:
 
 ```
-Aku sudah menaruh sprite final Perot di assets/art/perot/ [32×32, animasi diam, jalan, dash, Dung, dan Krek]. Ganti placeholder dengan sprite ini tanpa mengubah logika, lalu ambil screenshot untuk dicek.
+Sprite [Perot] masih kurang [garang saat dash]. Ubah skripnya di tools/art, buat ulang asetnya, lalu tunjukkan gambar sebelum dan sesudahnya.
+```
+
+Merevisi musik:
+
+```
+Lagu [Kampung Mejayan] terasa [terlalu ramai di bagian rame, dan krek-nya kurang kedengaran]. Ubah di tools/audio, render ulang, lalu jelaskan apa saja yang kamu ubah.
 ```
 
 Menulis atau merevisi dialog:
@@ -82,4 +91,4 @@ Cara ini cocok untuk fase yang hasilnya bisa dibuktikan lewat tes. Untuk urusan 
 
 ## Yang tetap jadi bagianmu
 
-Claude Code bisa menulis kode, tes, dan draf teks, tapi ada yang tidak bisa digantikan. Rasa main hanya bisa dinilai lewat playtest, jadi kamu yang memutuskan apakah dash dan pukulan sudah enak. Pixel art final dan rekaman gamelan bersama sanggar dikerjakan terpisah, lalu dimasukkan lewat Fase 21. Sebelum rilis, periksa juga semua teks bertanda DRAF dan isi `docs/CEK-BUDAYA.md`.
+Claude Code bisa menulis kode, tes, dan draf teks, sekaligus membuat pixel art dan musik gamelan lewat skrip. Tapi ada yang tetap harus kamu nilai sendiri. Rasa main hanya bisa dinilai lewat playtest, jadi kamu yang memutuskan apakah dash dan pukulan sudah enak. Claude juga tidak bisa mendengar musik buatannya, jadi telingamu yang menentukan apakah gamelannya enak dan terasa Dongkrek. Sebelum rilis, periksa semua teks bertanda DRAF dan isi `docs/CEK-BUDAYA.md`. Kalau suatu saat bisa berkonsultasi ke sanggar, bawa juga lembar gaya dan lagu demonya.
