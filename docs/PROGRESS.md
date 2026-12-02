@@ -48,7 +48,7 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   - Buka proyek di editor Godot 4.7.2. Panel GUT seharusnya muncul di bagian bawah, dan tidak ada error di panel Output.
   - Tekan F5. Jendela 1280×720 terbuka dengan judul dalam bahasa Indonesia. Coba ubah ukuran jendela: gambar membesar dalam kelipatan bulat dan tetap tajam.
   - Buka `scenes/debug/galeri_aset.tscn` lalu tekan F6 untuk melihat semua sprite di dalam game.
-  - Kalau sempat, jalankan `build/windows/DongkrekMayangkoro.exe` hasil ekspor di Windows. Claude tidak bisa menjalankan file `.exe` di lingkungan cloud.
+  - Kalau sempat, coba ekspor dan jalankan versi Windows di komputermu. Di editor: Editor > Manage Export Templates > Download and Install, lalu Project > Export > Windows Desktop. Folder `build/` tidak ikut ke git, jadi `.exe` yang dibuat Claude di cloud tidak ada di repo, dan Claude juga tidak bisa menjalankan `.exe` di sana.
 - **Pertanyaan terbuka:**
   - Apakah tombol bawaannya cocok untukmu? Krek di J atau klik kiri, Dung di K atau klik kanan, dash di Spasi atau Shift. Di gamepad: A dash, X krek, Y dung, B interaksi.
 
