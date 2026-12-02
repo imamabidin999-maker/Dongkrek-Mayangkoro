@@ -22,10 +22,16 @@ var dash_tes: bool = false
 @onready var kamera: Camera2D = $Kamera
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
+	# Dibuat di sini, bukan di _ready, karena _ready anak-anak (misalnya Tampilan)
+	# berjalan lebih dulu dan sudah perlu bertanya keadaan dash.
 	if tuning == null:
 		tuning = TuningGerak.new()
-	dash = PengaturDash.new(tuning)
+	if dash == null:
+		dash = PengaturDash.new(tuning)
+
+
+func _ready() -> void:
 	kamera.position_smoothing_speed = tuning.kamera_kehalusan
 
 
