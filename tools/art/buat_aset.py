@@ -34,35 +34,33 @@ AKAR = Path(__file__).resolve().parents[2]
 ASET = AKAR / "assets" / "art"
 DOKS = AKAR / "docs" / "gambar"
 
-ARAH = {"depan": perot.DEPAN_DIAM, "samping": perot.SAMPING_DIAM, "belakang": perot.BELAKANG_DIAM}
-
-
 # ---------------------------------------------------------------- sprite game
 
 def frame_perot() -> dict[str, list[np.ndarray]]:
+    """Delapan arah, masing-masing [diam, jalan 1-4, dash]."""
     hasil = {}
-    for arah, grid in ARAH.items():
-        frames = [perot.jadi(grid)] + [perot.jadi(perot.jalan(grid, arah, f)) for f in range(4)]
-        frames.append(perot.jadi(perot.dash(perot.SAMPING_DIAM)) if arah == "samping" else px.kanvas(32, 32))
-        hasil[arah] = frames
+    for arah, _, _ in perot.ARAH_8:
+        hasil[arah] = ([perot.frame(arah, "diam")] + [perot.frame(arah, "jalan", f) for f in range(4)]
+                       + [perot.frame(arah, "dash")])
     return hasil
 
 
 def ekspor_perot() -> None:
     fr = frame_perot()
-    baris = [px.lembar(fr[a], 6) for a in ("depan", "samping", "belakang")]
-    lembar = np.concatenate(baris, axis=0)
+    urutan = [a for a, _, _ in perot.ARAH_8]
+    lembar = np.concatenate([px.lembar(fr[a], 6) for a in urutan], axis=0)
     px.simpan(lembar, ASET / "karakter" / "perot.png")
     meta = {
         "ukuran_frame": [32, 32],
         "titik_kaki": [16, 29],
-        "baris": {"depan": 0, "samping": 1, "belakang": 2},
+        "baris": {a: i for i, a in enumerate(urutan)},
         "animasi": {
             "diam": {"kolom": [0], "fps": 1},
             "jalan": {"kolom": [1, 2, 3, 4], "fps": 8},
-            "dash": {"kolom": [5], "fps": 1, "hanya_baris": "samping"},
+            "dash": {"kolom": [5], "fps": 1},
         },
-        "catatan": "Menghadap kiri = baris samping dicerminkan. Dibuat oleh tools/art/buat_aset.py.",
+        "catatan": ("Delapan arah. Baris kiri, atas_kiri, dan bawah_kiri adalah cerminan, jadi keris "
+                    "tampak di tangan kiri pada arah itu. Dibuat oleh tools/art/buat_aset.py."),
     }
     (ASET / "karakter" / "perot.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
@@ -204,7 +202,7 @@ def mockup() -> np.ndarray:
     # Musuh dan Perot yang sedang dash
     for (x, y) in ((430, 170), (468, 196), (448, 236)):
         taruh(musuh.kabut((x // 7) % 2), x, y)
-    dash = perot.jadi(perot.dash(perot.SAMPING_DIAM))
+    dash = perot.frame("kanan", "dash")
     hantu = dash.copy()
     padat = hantu[:, :, 3] > 0
     hantu[padat, :3] = rgba("putih_1")[:3]
@@ -293,18 +291,24 @@ def lembar_gaya() -> Image.Image:
     y += 40
 
     # Perot
-    d.text((24, y), "Roro Perot: diam, jalan (depan, samping, belakang), dash", font=sub, fill=PALET["kuning_3"])
+    d.text((24, y), "Roro Perot: delapan arah (diam, lalu dash), dan siklus jalan lima pose dasar",
+           font=sub, fill=PALET["kuning_3"])
     y += 26
     fr = frame_perot()
-    x = 24
-    for arah in ("depan", "samping", "belakang"):
-        for i, f in enumerate(fr[arah][:5]):
-            tempel_img(px.tempel(tanah_latar(32, 32), f), x, y)
-            x += 32 * S + 6
-        if arah == "samping":
-            tempel_img(px.tempel(tanah_latar(32, 32), fr["samping"][5]), x, y)
+    for kolom in (0, 5):
         x = 24
+        for arah, _, _ in perot.ARAH_8:
+            tempel_img(px.tempel(tanah_latar(32, 32), fr[arah][kolom]), x, y)
+            x += 32 * S + 6
         y += 32 * S + 6
+    for kelompok in (("bawah", "bawah_kanan", "kanan"), ("atas_kanan", "atas")):
+        x = 24
+        for arah in kelompok:
+            for f in fr[arah][1:5]:
+                tempel_img(px.tempel(tanah_latar(32, 32), f), x, y, 2)
+                x += 32 * 2 + 4
+            x += 14
+        y += 32 * 2 + 6
     y += 20
 
     # Genderuwo

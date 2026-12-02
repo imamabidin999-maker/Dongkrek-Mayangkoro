@@ -8,9 +8,14 @@
     29
   ],
   "baris": {
-    "depan": 0,
-    "samping": 1,
-    "belakang": 2
+    "bawah": 0,
+    "bawah_kanan": 1,
+    "kanan": 2,
+    "atas_kanan": 3,
+    "atas": 4,
+    "atas_kiri": 5,
+    "kiri": 6,
+    "bawah_kiri": 7
   },
   "animasi": {
     "diam": {
@@ -32,9 +37,8 @@
       "kolom": [
         5
       ],
-      "fps": 1,
-      "hanya_baris": "samping"
+      "fps": 1
     }
   },
-  "catatan": "Menghadap kiri = baris samping dicerminkan. Dibuat oleh tools/art/buat_aset.py."
+  "catatan": "Delapan arah. Baris kiri, atas_kiri, dan bawah_kiri adalah cerminan, jadi keris tampak di tangan kiri pada arah itu. Dibuat oleh tools/art/buat_aset.py."
 }

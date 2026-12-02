@@ -1,11 +1,16 @@
-"""Sprite Roro Perot, 32x32, sudut pandang 3/4.
+"""Sprite Roro Perot, 32x32, sudut pandang 3/4, delapan arah.
 
 Perot separuh wewe (Wewe Putih): kebaya putih, rambut hitam panjang terurai,
 sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan.
 Ciri "Perot" diwujudkan lewat senyum miring yang mengejek, bukan bentuk mulut
 yang dijadikan bahan ejekan (aturan budaya di CLAUDE.md).
 
-Grid di bawah hanya berisi isian warna. Garis luar ditambahkan otomatis.
+Lima pose digambar tangan: depan, serong depan, samping, serong belakang, dan
+belakang. Tiga arah sisanya (kiri, serong kiri depan, serong kiri belakang)
+adalah cerminan. Wajah tampak samping sengaja dibuat tetap di dalam bulatan
+kepala dengan hidung satu piksel, supaya tidak terlihat menjorok ke depan.
+
+Grid hanya berisi isian warna. Garis luar ditambahkan otomatis.
 """
 
 from __future__ import annotations
@@ -22,7 +27,6 @@ PETA = {
     "s": "kulit_pucat",
     "S": "kulit_pucat_b",
     "e": "garis",
-    "m": "merah_1",
     "M": "merah_0",
     "w": "putih_2",
     "W": "putih_1",
@@ -30,16 +34,14 @@ PETA = {
     "o": "kuning_3",
     "r": "merah_2",
     "R": "merah_1",
-    "p": "merah_3",
     "b": "batik_1",
     "B": "batik_0",
     "y": "batik_2",
     "k": "besi_1",
     "l": "besi_2",
-    "d": "kayu_2",
 }
 
-# Menghadap bawah (ke arah kamera), diam.
+# Menghadap bawah (ke arah kamera).
 DEPAN_DIAM = [
     "................................",
     "................................",
@@ -47,7 +49,7 @@ DEPAN_DIAM = [
     "...........hhHHHhhhhh...........",
     "..........hhHHHhhhhhff..........",
     ".........hhHHhhhhhhhfFh.........",
-    ".........hhhhhhsshhhhhh.........",
+    ".........hhhhhhhhhhhhhh.........",
     ".........hhhhhsssshhhhh.........",
     ".........hhhhsssssshhhh.........",
     ".........hhhsesssseshhh.........",
@@ -75,25 +77,61 @@ DEPAN_DIAM = [
     "................................",
 ]
 
+# Serong depan: menghadap kanan bawah. Wajah bergeser ke kanan, lengan kanan
+# Perot (sisi kiri layar) lebih kelihatan, lengan kirinya agak tertutup badan.
+DEPAN_SAMPING_DIAM = [
+    "................................",
+    "................................",
+    ".............hhhhhh.............",
+    "...........hhHHHhhhhh...........",
+    "..........hhHHHhhhhhff..........",
+    ".........hhHHhhhhhhhfFh.........",
+    ".........hhhhhhhhhhhhhh.........",
+    ".........hhhhhhsssshhhh.........",
+    ".........hhhhhssssssshh.........",
+    ".........hhhhsesssseshh.........",
+    ".........hhhhsesssseshh.........",
+    ".........hhhhSssssMsShh.........",
+    ".........hhhhSsssMssShh.........",
+    ".........hhhhhSssssShhh.........",
+    ".........hwwwwwwSssSwwh.........",
+    ".........hwwwwwwwsswwwh.........",
+    ".........hwWwwwwwwowwWh.........",
+    ".........hwWwwwwwwwwWqh.........",
+    ".........hwWwwwwwwwwWqh.........",
+    ".........hwWwwwwwwwwWqh.........",
+    "..........wWwwwwwwwwWq..........",
+    "..........ssrrrrrrrRrS..........",
+    "..........ssbbbbbbbrR...........",
+    "..........o.bbybbybrR...........",
+    ".........k..bbbbBbbrR...........",
+    "..........l.ybbbBybrR...........",
+    ".........k..bbbbBbbRR...........",
+    ".........k.bbybbBbybb...........",
+    ".........l.BbbbbBbbbB...........",
+    ".............ss...ss............",
+    "................................",
+    "................................",
+]
 
 # Menghadap kanan. Menghadap kiri cukup dicerminkan.
 SAMPING_DIAM = [
     "................................",
     "................................",
-    "............hhhhhh..............",
-    "..........hhHHHhhhhh............",
-    ".........hhHHHhhhhhhh...........",
-    "........hhhHHhhhhhhhh...........",
+    "............hhhhhhh.............",
+    "..........hhHHHhhhhhh...........",
+    ".........hhHHHhhhhhhhh..........",
+    ".........hhhHHhhhhhhhh..........",
     "........hhhhhhhhhhhhhh..........",
     "........hhhhhhhhhhsss...........",
-    "........hhhhhhhhhsssss..........",
-    "........hhhhhhhhsssess..........",
-    "........hhhhhhhhsssesss.........",
-    "........hhhhhhhhSsssss..........",
-    "........hhhhhhhhSsssMs..........",
-    "........hhhhhhhhSsssS...........",
-    "........hhhhhhwwSSww............",
-    "........hhhhhwwwwwww............",
+    "........hhhhhhhhhssss...........",
+    "........hhhhhhhhssess...........",
+    "........hhhhhhhhssesss..........",
+    "........hhhhhhhhSssss...........",
+    "........hhhhhhhhSssMs...........",
+    "........hhhhhhhhSsss............",
+    "........hhhhhhhwwSSw............",
+    "........hhhhhhwwwwwww...........",
     "........hhhhhWWWwWww............",
     "........hhhhhWWWwWww............",
     "........hhhhhWWWwWww............",
@@ -108,6 +146,42 @@ SAMPING_DIAM = [
     "............bbybBbbyb...........",
     "............BbbbBbbbB...........",
     ".............ss..sss............",
+    "................................",
+    "................................",
+]
+
+# Serong belakang: menghadap kanan atas. Sebagian pipi tampak di tepi kanan.
+BELAKANG_SAMPING_DIAM = [
+    "................................",
+    "................................",
+    ".............hhhhhh.............",
+    "...........fhHHHhhhhh...........",
+    "..........FfHHHhhhhhhh..........",
+    ".........hhHHhhhhhhhhhh.........",
+    ".........hhhhhhhhhhhhhh.........",
+    ".........hhHhhhhhhhhhhh.........",
+    ".........hhHhhhhhhhhhsh.........",
+    ".........hhhHhhhhhhhhsh.........",
+    ".........hhhHhhhhhhhhSh.........",
+    ".........hhhhHhhhhhhhSh.........",
+    ".........hhhhHhhhhhhhhh.........",
+    ".........hhhhhhhhhhhhhh.........",
+    "..........wwhhhhhhhhwW..........",
+    "..........wWhhhhhhhhWq..........",
+    "..........wWhhHhhHhhWq..........",
+    "..........wWhhHhhHhhWq..........",
+    "..........wWwhhhhhhwWq..........",
+    "..........wWwwhhhhwwWq..........",
+    "..........wWwwwhhwwwWq..........",
+    "..........ssrRRrrrrrss..........",
+    "..........ssbrRbbbbbss..........",
+    "............brRybbyb.o..........",
+    "............bRRbbbbb..k.........",
+    "............ybbBbbby.l..........",
+    "............bbbBbbbb..k.........",
+    "...........bbybBbbybb.k.........",
+    "...........BbbbBbbbbB.l.........",
+    ".............SS...SS............",
     "................................",
     "................................",
 ]
@@ -148,9 +222,29 @@ BELAKANG_DIAM = [
     "................................",
 ]
 
+POSE = {
+    "depan": DEPAN_DIAM,
+    "depan_samping": DEPAN_SAMPING_DIAM,
+    "samping": SAMPING_DIAM,
+    "belakang_samping": BELAKANG_SAMPING_DIAM,
+    "belakang": BELAKANG_DIAM,
+}
+
+# Delapan arah dalam urutan baris lembar sprite: (nama arah, pose dasar, dicerminkan?)
+ARAH_8 = [
+    ("bawah", "depan", False),
+    ("bawah_kanan", "depan_samping", False),
+    ("kanan", "samping", False),
+    ("atas_kanan", "belakang_samping", False),
+    ("atas", "belakang", False),
+    ("atas_kiri", "belakang_samping", True),
+    ("kiri", "samping", True),
+    ("bawah_kiri", "depan_samping", True),
+]
+
 KOSONG = "." * 32
 
-# Kaki untuk siklus jalan: (baris 28 saat badan naik, baris 29, baris 30).
+# Kaki untuk siklus jalan: (baris 28 saat badan naik atau None, baris 29, baris 30).
 KAKI_JALAN = {
     "depan": [
         (None, ".................SS.............", "............ss.................."),
@@ -158,11 +252,11 @@ KAKI_JALAN = {
         (None, ".............SS.................", "..................ss............"),
         (".............ss..ss.............", ".............ss..ss.............", KOSONG),
     ],
-    "belakang": [
-        (None, "............SS..................", ".................SS............."),
-        (".............SS..SS.............", ".............SS..SS.............", KOSONG),
-        (None, "..................SS............", ".............SS................."),
-        (".............SS..SS.............", ".............SS..SS.............", KOSONG),
+    "depan_samping": [
+        (None, "..................SS............", ".............ss................."),
+        (".............ss...ss............", ".............ss...ss............", KOSONG),
+        (None, ".............SS.................", "..................ss............"),
+        (".............ss...ss............", ".............ss...ss............", KOSONG),
     ],
     "samping": [
         (None, "...........SS.....sss...........", KOSONG),
@@ -170,8 +264,24 @@ KAKI_JALAN = {
         (None, "...........ss.....SSS...........", KOSONG),
         ("..............ss................", "..............sss...............", KOSONG),
     ],
+    "belakang_samping": [
+        (None, "............SS..................", "..................SS............"),
+        (".............SS...SS............", ".............SS...SS............", KOSONG),
+        (None, "..................SS............", ".............SS................."),
+        (".............SS...SS............", ".............SS...SS............", KOSONG),
+    ],
+    "belakang": [
+        (None, "............SS..................", ".................SS............."),
+        (".............SS..SS.............", ".............SS..SS.............", KOSONG),
+        (None, "..................SS............", ".............SS................."),
+        (".............SS..SS.............", ".............SS..SS.............", KOSONG),
+    ],
 }
 GOYANG_JARIK = [-1, 0, 1, 0]
+ARAH_GERAK = {
+    "depan": (0, 1), "depan_samping": (1, 1), "samping": (1, 0),
+    "belakang_samping": (1, -1), "belakang": (0, -1),
+}
 
 
 def _geser_teks(b: str, dx: int) -> str:
@@ -182,36 +292,40 @@ def _geser_teks(b: str, dx: int) -> str:
     return b
 
 
-def jalan(grid: list[str], arah: str, fase: int) -> list[str]:
-    """Bentuk frame jalan ke-`fase` (0..3) dari pose diam."""
+def jalan(grid: list[str], pose: str, fase: int) -> list[str]:
+    """Frame jalan ke-`fase` (0..3) dari pose diam."""
     baris = list(grid)
-    naik, kaki29, kaki30 = KAKI_JALAN[arah][fase]
-    if naik is not None:
-        baris = baris[1:29] + [naik]
-    else:
-        baris = baris[:29]
-    goyang = GOYANG_JARIK[fase] if arah != "samping" else 0
+    naik, kaki29, kaki30 = KAKI_JALAN[pose][fase]
+    baris = baris[1:29] + [naik] if naik is not None else baris[:29]
+    goyang = GOYANG_JARIK[fase] if pose != "samping" else 0
     for i in (26, 27):
         baris[i] = _geser_teks(baris[i], goyang)
     return baris + [kaki29, kaki30, KOSONG]
 
 
-def dash(grid: list[str]) -> list[str]:
-    """Pose dash menghadap kanan: badan condong, rambut dan sampur tertinggal."""
-    baris = jalan(grid, "samping", 0)
+def dash(grid: list[str], pose: str) -> list[str]:
+    """Pose dash: kepala condong satu piksel searah gerak, rambut tertinggal di belakang."""
+    baris = jalan(grid, pose, 0)
+    dx, dy = ARAH_GERAK[pose]
     hasil = []
     for y, b in enumerate(baris):
-        condong = max(0, (24 - y) // 7) if y < 29 else 0
-        b = _geser_teks(b, condong)
-        if 5 <= y <= 20 and "h" in b:
+        if y < 14 and dx:
+            b = _geser_teks(b, dx)
+        if dx > 0 and 5 <= y <= 20 and "h" in b:
             kiri = b.index("h")
-            panjang = 3 if 9 <= y <= 17 else 2
+            panjang = 2 if 8 <= y <= 17 else 1
             mulai = max(0, kiri - panjang)
             b = b[:mulai] + "h" * (kiri - mulai) + b[kiri:]
-        if 21 <= y <= 23:
-            b = "......" + "rRr" + b[9:] if y == 21 else ".......RR" + b[9:]
+        if pose == "samping" and y in (21, 22) and "r" in b:
+            kiri = b.index("r")
+            b = b[:kiri - 3] + "rRR" + b[kiri:]
         hasil.append(b)
+    if dy > 0:
+        # Dash ke arah kamera: ujung rambut terangkat di atas kepala
+        atas = hasil[2]
+        hasil[1] = "".join("h" if c == "h" and 13 <= i <= 18 else "." for i, c in enumerate(atas))
     return hasil
+
 
 def jadi(grid: list[str], bayang: bool = True) -> np.ndarray:
     img = px.garis_luar(px.dari_grid(grid, PETA))
@@ -220,10 +334,26 @@ def jadi(grid: list[str], bayang: bool = True) -> np.ndarray:
     return img
 
 
-if __name__ == "__main__":
-    import sys
-    keluar = sys.argv[1] if len(sys.argv) > 1 else "perot_uji.png"
-    f = jadi(DEPAN_DIAM)
-    bg = px.latar(32, 32, "tanah_1")
-    px.simpan(px.perbesar(px.tempel(bg, f), 12), keluar)
-    print("tersimpan", keluar)
+def frame(arah: str, animasi: str, fase: int = 0) -> np.ndarray:
+    """Satu frame untuk arah 8 mata angin ('bawah', 'kanan', ...) dan animasi diam/jalan/dash."""
+    pose, cermin = next((p, c) for (a, p, c) in ARAH_8 if a == arah)
+    grid = POSE[pose]
+    if animasi == "jalan":
+        grid = jalan(grid, pose, fase)
+    elif animasi == "dash":
+        grid = dash(grid, pose)
+    elif animasi != "diam":
+        raise ValueError(f"animasi tidak dikenal: {animasi}")
+    img = jadi(grid)
+    return px.cermin(img) if cermin else img
+
+
+def _periksa() -> None:
+    for nama, g in POSE.items():
+        assert len(g) == 32 and all(len(b) == 32 for b in g), nama
+        for f in range(4):
+            assert all(len(b) == 32 for b in jalan(g, nama, f)), (nama, f)
+        assert all(len(b) == 32 for b in dash(g, nama)), nama
+
+
+_periksa()
