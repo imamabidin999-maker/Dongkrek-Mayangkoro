@@ -2,6 +2,47 @@
 
 Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
 
+## Fase 1: Gerak Perot (2 Desember 2026)
+
+- **Status:** perlu playtest. Semua kriteria terbukti lewat tes dan screenshot, tapi rasa geraknya hanya bisa kamu nilai sendiri.
+- **Yang dikerjakan:**
+  - Semua angka gerak dikumpulkan di satu Resource, `data/tuning/gerak_perot.tres` (kelas `TuningGerak`). Isinya: jalan 180 px/detik, kecepatan penuh dalam 0,08 detik, berhenti dalam 0,06 detik, dash 80 px dalam 0,15 detik, kebal 0,2 detik, jeda 0,35 detik, dua dash beruntun, antrean tombol 0,1 detik, dan kehalusan kamera 10.
+  - Logika dash (`PengaturDash`) dan hitungan jalan (`GerakJalan`) dibuat tanpa fisika, jadi bisa dites dengan waktu buatan.
+  - Perot sebagai CharacterBody2D mode melayang: bergerak 8 arah dengan akselerasi singkat, dash yang membuat kebal, dan langsung kembali ke kecepatan jalan setelah dash tanpa meluncur.
+  - Kamera mengikuti dengan halus di langkah fisika dan berhenti di tepi ruangan.
+  - Ruang uji dibangun dari denah teks `data/ruangan/ruang_uji.txt` (60×34 ubin). Isinya dinding keliling, tiang dan batu, dinding siku, lorong selebar dua ubin, jalan perempatan, dan rumput. Denahnya bisa diubah tanpa menyentuh kode.
+  - Aset dipasang setelah logika lolos tes: sprite Perot 8 arah (tiga arah kiri digambar sendiri sehingga keris tetap di tangan kanan), bayangan pucat saat dash, dan ubin kampung.
+  - Scene utama sementara diarahkan ke ruang uji, jadi F5 langsung bisa dimainkan.
+- **Bukti:**
+  - `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` → `Tests 49, Passing Tests 49, Asserts 180, ---- All tests passed! ----`, exit 0. Hasilnya sama dari clone baru.
+  - Tes logika dash (`tests/unit/test_dash.gd`, 11 tes): jarak 80 px dalam tepat 9 frame, kebal tepat 12 frame (0,2 detik), dash ketiga ditolak, jatah penuh lagi tepat 21 frame (0,35 detik) setelah dash terakhir selesai, antrean tombol, dan antrean yang kedaluwarsa.
+  - Tes integrasi dengan fisika sungguhan (`tests/integrasi/test_gerak_perot.gd`, 9 tes): dash 80 px di tempat terbuka, dash ke dinding setebal satu ubin dan dash beruntun ke pojok tidak menembus, Perot tidak bisa keluar ruangan walau terus dash, kecepatan diagonal tetap 180, tanpa meluncur setelah dash, kamera mengikuti tapi berhenti di tepi.
+  - Tesnya dibuktikan tidak kosong. Tiga kerusakan yang sengaja dibuat di logika dash (kebal kependekan, jatah tidak terisi penuh, antrean diabaikan) masing-masing ditangkap tesnya. Saat tabrakan Perot dimatikan, tepat tiga tes dinding yang gagal.
+  - Screenshot ruang uji dengan Perot, saat diam dan saat dash ke kiri: `docs/gambar/fase1-ruang-uji.png`. Sudah dilihat: ubin, dinding, batu, sprite, dan bayangan dash tampil benar.
+- **Keputusan teknis:**
+  - Dengan stik analog, Perot bisa bergerak ke arah mana pun seperti di Hades. Keyboard memberi 8 arah, dan sprite memilih arah terdekat dari delapan.
+  - Arah dash mengikuti input. Kalau tidak ada input, Perot dash ke arah hadapnya.
+  - Jeda dash dihitung sejak dash terakhir selesai, dan jatah terisi penuh sekaligus.
+  - Tombol dash yang ditekan saat dash masih berjalan disimpan 0,1 detik, lalu dijalankan begitu dash selesai.
+  - Kamera diproses di langkah fisika supaya tidak bergetar terhadap Perot.
+  - Tabrakan dibangun dari denah (persegi digabung per baris). Gambar ubin hanya tampilan, jadi mengganti ubin tidak mengubah tabrakan.
+  - Logika dash Perot dibuat di `_enter_tree`, karena `_ready` anak (Tampilan) berjalan lebih dulu.
+- **Yang perlu kamu rasakan saat playtest** (tekan F5, lalu ubah angka di `data/tuning/gerak_perot.tres` lewat Inspector kalau ada yang kurang pas):
+  1. Lari biasa: apakah 180 px/detik terasa lincah, atau masih terlalu pelan atau terlalu cepat?
+  2. Mulai dan berhenti: terasa licin, kaku, atau pas?
+  3. Dash: apakah jaraknya (sekitar 5 ubin) dan kecepatannya terasa seperti melesat?
+  4. Dash dua kali beruntun lalu menunggu jeda: apakah menunggunya terlalu lama?
+  5. Tekan dash lagi selagi masih dash: apakah dash kedua keluar seperti yang kamu harapkan?
+  6. Dash ke pojok dinding siku dan ke lorong sempit di kanan bawah: ada yang terasa nyangkut?
+  7. Kamera: terasa ketinggalan, terlalu kaku, atau ada getar di pixel art saat bergerak?
+  8. Kalau punya gamepad: coba stik analog dan arah dash.
+  9. Bayangan pucat saat dash: terlalu samar atau terlalu mencolok?
+  10. Saat berbelok cepat, apakah arah hadap sprite terasa pas?
+- **Pertanyaan terbuka:**
+  - Gerak bebas arah dengan stik analog sudah sesuai keinginanmu, atau harus dikunci ke 8 arah saja?
+  - Tabrakan batu di ruang uji masih kotak penuh 16×16, padahal gambarnya lebih kecil. Ini dirapikan bersama template ruangan di Fase 5.
+  - Dinding masih berupa ubin datar, jadi kalau Perot mendekati dinding dari sebelah atasnya, badannya tergambar di atas dinding. Urutan gambar berdasarkan posisi vertikal (y-sort) untuk dinding dan properti tinggi dikerjakan bersama template ruangan di Fase 5.
+
 ## Fase 0: Fondasi proyek (2 Desember 2026)
 
 - **Status:** selesai.
@@ -62,7 +103,7 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   - Musik tidak diubah karena bunyi krek sudah terdengar jelas.
 - **Bukti:** `python3 tools/art/buat_aset.py` berhasil, dan screenshot `scenes/debug/galeri_aset.tscn` menunjukkan semua sprite tampil benar di Godot.
 - **Yang perlu kamu nilai:** lihat `docs/gambar/lembar-gaya.png`. Apakah wajah samping Perot sudah wajar? Apakah pose tiap genderuwo sudah terasa sesuai perannya?
-- **Pertanyaan terbuka:** pada arah kiri, keris tampak di tangan kiri karena sprite dicerminkan. Mau dibiarkan, atau tiga arah kiri digambar sendiri?
+- **Pertanyaan terjawab:** keris di arah kiri. Pilihannya digambar sendiri, dan sudah dikerjakan di Fase 1. Tombol bawaan juga sudah disetujui.
 
 ## Arah aset: pixel art dan musik pertama (2 Desember 2026)
 
