@@ -5,10 +5,10 @@ sampur merah di pinggang, jarik batik, kaki telanjang, keris di tangan kanan.
 Ciri "Perot" diwujudkan lewat senyum miring yang mengejek, bukan bentuk mulut
 yang dijadikan bahan ejekan (aturan budaya di CLAUDE.md).
 
-Lima pose digambar tangan: depan, serong depan, samping, serong belakang, dan
-belakang. Tiga arah sisanya (kiri, serong kiri depan, serong kiri belakang)
-adalah cerminan. Wajah tampak samping sengaja dibuat tetap di dalam bulatan
-kepala dengan hidung satu piksel, supaya tidak terlihat menjorok ke depan.
+Kedelapan arah punya gambar sendiri. Tiga arah ke kiri disusun dari cerminan
+arah kanan, lalu keris dan mawar dipindah supaya keris tetap di tangan kanan dan
+mawar tetap di sisi kiri kepala. Wajah tampak samping sengaja dibuat tetap di
+dalam bulatan kepala dengan hidung satu piksel, supaya tidak terlihat menjorok.
 
 Grid hanya berisi isian warna. Garis luar ditambahkan otomatis.
 """
@@ -222,13 +222,124 @@ BELAKANG_DIAM = [
     "................................",
 ]
 
+# Tiga arah ke kiri. Keris di tangan kanan yang sekarang berada di sisi jauh,
+# jadi sebagian tertutup badan. Mawar di sisi kiri kepala yang menghadap kamera.
+SAMPING_KIRI_DIAM = [
+    "................................",
+    "................................",
+    ".............hhhhhhh............",
+    "...........hhhhhhHHHhh..........",
+    "..........hhhhhhffHHHhh.........",
+    "..........hhhhhhfFHHhhh.........",
+    "..........hhhhhhhhhhhhhh........",
+    "...........ssshhhhhhhhhh........",
+    "...........sssshhhhhhhhh........",
+    "...........ssesshhhhhhhh........",
+    "..........sssesshhhhhhhh........",
+    "...........ssssShhhhhhhh........",
+    "...........sMssShhhhhhhh........",
+    "............sssShhhhhhhh........",
+    "............wSSwwhhhhhhh........",
+    "...........wwwwwwwhhhhhh........",
+    "............wwWwWWWhhhhh........",
+    "............wwWwWWWhhhhh........",
+    "............wwWwWWWhhhhh........",
+    "............wwWwWWWhhhhh........",
+    "............wwWwWWWhhhh.........",
+    "............rrssrrrR............",
+    "............bbssbbb.R...........",
+    "............bybbybb.R...........",
+    "...........lbbbBbbb.............",
+    "..........k.bybBbby.............",
+    ".........l..bbbBbbb.............",
+    "...........bybbBbybb............",
+    "...........BbbbBbbbB............",
+    "............sss..ss.............",
+    "................................",
+    "................................",
+]
+
+DEPAN_SAMPING_KIRI_DIAM = [
+    "................................",
+    "................................",
+    ".............hhhhhh.............",
+    "...........hhhhhHHHhh...........",
+    "..........hhhhhhhHHHff..........",
+    ".........hhhhhhhhhhHfFh.........",
+    ".........hhhhhhhhhhhhhh.........",
+    ".........hhhhsssshhhhhh.........",
+    ".........hhssssssshhhhh.........",
+    ".........hhsesssseshhhh.........",
+    ".........hhsesssseshhhh.........",
+    ".........hhSsMssssShhhh.........",
+    ".........hhSssMsssShhhh.........",
+    ".........hhhSssssShhhhh.........",
+    ".........hwwSssSwwwwwwh.........",
+    ".........hwwwsswwwwwwwh.........",
+    ".........hWwwowwwwwwWwh.........",
+    ".........hqWwwwwwwwwWwh.........",
+    ".........hqWwwwwwwwwWwh.........",
+    ".........hqWwwwwwwwwWwh.........",
+    "..........qWwwwwwwwwWw..........",
+    "..........SrRrrrrrrrss..........",
+    "..........oRrbbbbbbbss..........",
+    ".........k.Rrbybbybb............",
+    "..........kRrbbBbbbb............",
+    ".........k.RrbyBbbby............",
+    ".........k.RRbbBbbbb............",
+    "...........bbybBbbybb...........",
+    "...........BbbbBbbbbB...........",
+    "............ss...ss.............",
+    "................................",
+    "................................",
+]
+
+BELAKANG_SAMPING_KIRI_DIAM = [
+    "................................",
+    "................................",
+    ".............hhhhhh.............",
+    "...........hhhhhHHHhh...........",
+    "..........hhhhhhhHHHhh..........",
+    ".........hffhhhhhhhHHhh.........",
+    ".........hfFhhhhhhhhhhh.........",
+    ".........hhhhhhhhhhhHhh.........",
+    ".........hshhhhhhhhhHhh.........",
+    ".........hshhhhhhhhHhhh.........",
+    ".........hShhhhhhhhHhhh.........",
+    ".........hShhhhhhhHhhhh.........",
+    ".........hhhhhhhhhHhhhh.........",
+    ".........hhhhhhhhhhhhhh.........",
+    "..........Wwhhhhhhhhww..........",
+    "..........qWhhhhhhhhWw..........",
+    "..........qWhhHhhHhhWw..........",
+    "..........qWhhHhhHhhWw..........",
+    "..........qWwhhhhhhwWw..........",
+    "..........qWwwhhhhwwWw..........",
+    "..........qWwwwhhwwwWw..........",
+    "..........ssrrrrrRRrss..........",
+    "..........ssbbbbbRrbss..........",
+    "............bybbyRrb.k..........",
+    "............bbbbbRRb..k.........",
+    "............ybbbBbby.k..........",
+    "............bbbbBbbb.k..........",
+    "...........bbybbBbybb...........",
+    "...........BbbbbBbbbB...........",
+    "............SS...SS.............",
+    "................................",
+    "................................",
+]
+
 POSE = {
     "depan": DEPAN_DIAM,
     "depan_samping": DEPAN_SAMPING_DIAM,
     "samping": SAMPING_DIAM,
     "belakang_samping": BELAKANG_SAMPING_DIAM,
     "belakang": BELAKANG_DIAM,
+    "belakang_samping_kiri": BELAKANG_SAMPING_KIRI_DIAM,
+    "samping_kiri": SAMPING_KIRI_DIAM,
+    "depan_samping_kiri": DEPAN_SAMPING_KIRI_DIAM,
 }
+POSE_KIRI = ("belakang_samping_kiri", "samping_kiri", "depan_samping_kiri")
 
 # Delapan arah dalam urutan baris lembar sprite: (nama arah, pose dasar, dicerminkan?)
 ARAH_8 = [
@@ -237,9 +348,9 @@ ARAH_8 = [
     ("kanan", "samping", False),
     ("atas_kanan", "belakang_samping", False),
     ("atas", "belakang", False),
-    ("atas_kiri", "belakang_samping", True),
-    ("kiri", "samping", True),
-    ("bawah_kiri", "depan_samping", True),
+    ("atas_kiri", "belakang_samping_kiri", False),
+    ("kiri", "samping_kiri", False),
+    ("bawah_kiri", "depan_samping_kiri", False),
 ]
 
 KOSONG = "." * 32
@@ -277,10 +388,14 @@ KAKI_JALAN = {
         (".............SS..SS.............", ".............SS..SS.............", KOSONG),
     ],
 }
+# Kaki arah kiri adalah cerminan kaki arah kanan.
+for _kanan in ("depan_samping", "samping", "belakang_samping"):
+    KAKI_JALAN[_kanan + "_kiri"] = [tuple(None if b is None else b[::-1] for b in f) for f in KAKI_JALAN[_kanan]]
 GOYANG_JARIK = [-1, 0, 1, 0]
 ARAH_GERAK = {
     "depan": (0, 1), "depan_samping": (1, 1), "samping": (1, 0),
     "belakang_samping": (1, -1), "belakang": (0, -1),
+    "belakang_samping_kiri": (-1, -1), "samping_kiri": (-1, 0), "depan_samping_kiri": (-1, 1),
 }
 
 
@@ -297,7 +412,7 @@ def jalan(grid: list[str], pose: str, fase: int) -> list[str]:
     baris = list(grid)
     naik, kaki29, kaki30 = KAKI_JALAN[pose][fase]
     baris = baris[1:29] + [naik] if naik is not None else baris[:29]
-    goyang = GOYANG_JARIK[fase] if pose != "samping" else 0
+    goyang = 0 if pose in ("samping", "samping_kiri") else GOYANG_JARIK[fase] * (-1 if pose in POSE_KIRI else 1)
     for i in (26, 27):
         baris[i] = _geser_teks(baris[i], goyang)
     return baris + [kaki29, kaki30, KOSONG]
@@ -311,14 +426,21 @@ def dash(grid: list[str], pose: str) -> list[str]:
     for y, b in enumerate(baris):
         if y < 14 and dx:
             b = _geser_teks(b, dx)
+        panjang = 2 if 8 <= y <= 17 else 1
         if dx > 0 and 5 <= y <= 20 and "h" in b:
             kiri = b.index("h")
-            panjang = 2 if 8 <= y <= 17 else 1
             mulai = max(0, kiri - panjang)
             b = b[:mulai] + "h" * (kiri - mulai) + b[kiri:]
+        if dx < 0 and 5 <= y <= 20 and "h" in b:
+            kanan = b.rindex("h")
+            akhir = min(31, kanan + panjang)
+            b = b[:kanan + 1] + "h" * (akhir - kanan) + b[akhir + 1:]
         if pose == "samping" and y in (21, 22) and "r" in b:
             kiri = b.index("r")
             b = b[:kiri - 3] + "rRR" + b[kiri:]
+        if pose == "samping_kiri" and y in (21, 22) and "R" in b:
+            kanan = b.rindex("R")
+            b = b[:kanan + 1] + "RRr" + b[kanan + 4:]
         hasil.append(b)
     if dy > 0:
         # Dash ke arah kamera: ujung rambut terangkat di atas kepala

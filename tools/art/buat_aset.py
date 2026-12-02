@@ -59,8 +59,8 @@ def ekspor_perot() -> None:
             "jalan": {"kolom": [1, 2, 3, 4], "fps": 8},
             "dash": {"kolom": [5], "fps": 1},
         },
-        "catatan": ("Delapan arah. Baris kiri, atas_kiri, dan bawah_kiri adalah cerminan, jadi keris "
-                    "tampak di tangan kiri pada arah itu. Dibuat oleh tools/art/buat_aset.py."),
+        "catatan": ("Delapan arah, masing-masing digambar sendiri sehingga keris selalu di tangan kanan. "
+                    "Titik kaki di (16, 29). Dibuat oleh tools/art/buat_aset.py."),
     }
     (ASET / "karakter" / "perot.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
