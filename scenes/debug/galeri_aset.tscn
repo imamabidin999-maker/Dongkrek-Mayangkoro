@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cvh7tgy8xaeq0"]
 
 [ext_resource type="Script" path="res://scenes/debug/galeri_aset.gd" id="1_galeri"]
 
