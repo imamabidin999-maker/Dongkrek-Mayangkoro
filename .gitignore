@@ -1,7 +1,6 @@
 # Godot
 .godot/
 .import/
-*.translation
 export_credentials.cfg
 *.tmp
 mono_crash.*.json
