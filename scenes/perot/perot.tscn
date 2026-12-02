@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://djnmh7omvvhun"]
+
+[ext_resource type="Script" path="res://scenes/perot/perot.gd" id="1_perot"]
+[ext_resource type="Resource" path="res://data/tuning/gerak_perot.tres" id="2_tuning"]
+[ext_resource type="Script" path="res://scenes/perot/tampilan_perot.gd" id="3_tampilan"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kaki"]
+radius = 5.0
+
+[node name="Perot" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_perot")
+tuning = ExtResource("2_tuning")
+
+[node name="Bentuk" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kaki")
+
+[node name="Tampilan" type="Node2D" parent="."]
+script = ExtResource("3_tampilan")
+
+[node name="Kamera" type="Camera2D" parent="."]
+process_callback = 0
+position_smoothing_enabled = true

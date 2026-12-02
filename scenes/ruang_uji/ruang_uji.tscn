@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b03ifh50bqrfn"]
+
+[ext_resource type="Script" path="res://scenes/ruang_uji/ruang_uji.gd" id="1_ruang"]
+[ext_resource type="PackedScene" path="res://scenes/perot/perot.tscn" id="2_perot"]
+
+[node name="RuangUji" type="Node2D"]
+script = ExtResource("1_ruang")
+
+[node name="Perot" parent="." instance=ExtResource("2_perot")]
