@@ -312,14 +312,17 @@ def lembar_gaya() -> Image.Image:
     y += 20
 
     # Genderuwo
-    d.text((24, y), "Lima genderuwo: Merah (amarah), Kuning (supiyah), Hitam (aluamah), Putih (mutmainah), Hijau",
-           font=sub, fill=PALET["kuning_3"])
+    d.text((24, y), "Lima genderuwo sesuai perannya", font=sub, fill=PALET["kuning_3"])
     y += 26
     x = 24
-    for nama in genderuwo.JENIS:
+    for nama, jenis in genderuwo.JENIS.items():
         tempel_img(px.tempel(tanah_latar(64, 64), genderuwo.buat(nama)), x, y)
+        d.text((x, y + 64 * S + 4), jenis["nama"].replace("Genderuwo ", ""), font=_font(14, True),
+               fill=PALET["bulan"])
+        for i, baris in enumerate(jenis["peran"].split(", ")):
+            d.text((x, y + 64 * S + 22 + i * 14), baris, font=_font(11), fill=PALET["putih_1"])
         x += 64 * S + 12
-    y += 64 * S + 26
+    y += 64 * S + 62
 
     # Warga, musuh, properti
     d.text((24, y), "Warga pendopo, contoh musuh, properti, dan ikon", font=sub, fill=PALET["kuning_3"])
