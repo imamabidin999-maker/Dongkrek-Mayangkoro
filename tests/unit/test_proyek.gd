@@ -52,3 +52,8 @@ func test_teks_lewat_sistem_terjemahan() -> void:
 	assert_eq(tr("JUDUL_GAME"), "Dongkrek: Mayangkoro")
 	assert_eq(tr("SUBJUDUL_FONDASI"), "Fondasi proyek siap")
 	TranslationServer.set_locale(locale_lama)
+
+
+func test_bahasa_bawaan_indonesia_apa_pun_locale_sistemnya() -> void:
+	assert_eq(TranslationServer.get_locale(), "id",
+		"game dibuka dalam bahasa Indonesia, pilihan bahasa lain menyusul di Fase 11")

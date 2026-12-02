@@ -7,11 +7,15 @@ extends Node
 
 const VERSI_DATA: int = 1
 const PATH_SIMPANAN: String = "user://simpanan.json"
+## Bahasa saat game dibuka, apa pun locale sistem operasinya.
+## Pilihan bahasa dari pemain menggantikan ini di Fase 11.
+const BAHASA_BAWAAN: String = "id"
 
 var data: Dictionary = {}
 
 
 func _ready() -> void:
+	TranslationServer.set_locale(BAHASA_BAWAAN)
 	reset()
 
 
