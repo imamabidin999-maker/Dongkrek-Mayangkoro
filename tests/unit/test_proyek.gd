@@ -1,0 +1,54 @@
+extends GutTest
+## Memastikan pengaturan dasar proyek sesuai Fase 0 di docs/ROADMAP.md.
+
+const AKSI_WAJIB: Array[StringName] = [
+	&"gerak_kiri", &"gerak_kanan", &"gerak_atas", &"gerak_bawah",
+	&"dash", &"dung", &"krek", &"interaksi", &"buka_buku", &"jeda",
+]
+const AUTOLOAD_WAJIB: Array[String] = ["Events", "GameState", "RunState", "Conductor"]
+
+
+func test_resolusi_dasar_640x360() -> void:
+	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_width"), 640)
+	assert_eq(ProjectSettings.get_setting("display/window/size/viewport_height"), 360)
+
+
+func test_skala_integer_dan_filter_nearest() -> void:
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "viewport")
+	assert_eq(ProjectSettings.get_setting("display/window/stretch/scale_mode"), "integer")
+	assert_eq(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter"), 0,
+		"0 berarti Nearest")
+
+
+func test_60_fps() -> void:
+	assert_eq(ProjectSettings.get_setting("application/run/max_fps"), 60)
+	assert_eq(Engine.physics_ticks_per_second, 60)
+
+
+func test_semua_autoload_terpasang() -> void:
+	for nama: String in AUTOLOAD_WAJIB:
+		assert_true(get_tree().root.has_node(nama), "autoload %s ada di scene tree" % nama)
+
+
+func test_input_map_lengkap_untuk_keyboard_dan_gamepad() -> void:
+	for aksi: StringName in AKSI_WAJIB:
+		assert_true(InputMap.has_action(aksi), "aksi %s terdaftar" % aksi)
+		if not InputMap.has_action(aksi):
+			continue
+		var ada_keyboard := false
+		var ada_gamepad := false
+		for e: InputEvent in InputMap.action_get_events(aksi):
+			if e is InputEventKey or e is InputEventMouseButton:
+				ada_keyboard = true
+			if e is InputEventJoypadButton or e is InputEventJoypadMotion:
+				ada_gamepad = true
+		assert_true(ada_keyboard, "%s punya tombol keyboard atau mouse" % aksi)
+		assert_true(ada_gamepad, "%s punya tombol gamepad" % aksi)
+
+
+func test_teks_lewat_sistem_terjemahan() -> void:
+	var locale_lama: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("id")
+	assert_eq(tr("JUDUL_GAME"), "Dongkrek: Mayangkoro")
+	assert_eq(tr("SUBJUDUL_FONDASI"), "Fondasi proyek siap")
+	TranslationServer.set_locale(locale_lama)
