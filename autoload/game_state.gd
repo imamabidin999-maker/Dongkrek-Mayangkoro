@@ -7,6 +7,9 @@ extends Node
 ##
 ## Pengaturan perangkat (offset kalibrasi dan penanda ketukan) disimpan terpisah
 ## di user://pengaturan.cfg, karena milik komputer ini, bukan milik simpanan.
+##
+## GameState juga yang menutup game, lewat keluar_game(). Menutup jendela sampai ke
+## sini karena application/config/auto_accept_quit dimatikan di project.godot.
 
 const VERSI_DATA: int = 1
 const PATH_SIMPANAN: String = "user://simpanan.json"
@@ -14,6 +17,9 @@ const PATH_SIMPANAN: String = "user://simpanan.json"
 ## Pilihan bahasa dari pemain menggantikan ini di Fase 11.
 const BAHASA_BAWAAN: String = "id"
 const PATH_PENGATURAN: String = "user://pengaturan.cfg"
+## Jeda sebelum game benar-benar ditutup (detik), supaya benang audio sempat membuang
+## lagu dan bunyi yang baru dihentikan.
+const JEDA_KELUAR: float = 0.1
 
 var data: Dictionary = {}
 
@@ -25,11 +31,37 @@ var offset_kalibrasi: float = 0.0
 ## Kunang-kunang penanda ketukan ditampilkan atau tidak.
 var penanda_ketukan: bool = true
 
+var _sedang_keluar: bool = false
+
 
 func _ready() -> void:
 	TranslationServer.set_locale(BAHASA_BAWAAN)
 	reset()
 	muat_pengaturan()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		# Ditunda, karena notifikasi ini disebar ke seluruh pohon node. Melepas scene
+		# di tengah penyebaran itu membuat Godot crash.
+		keluar_game.call_deferred()
+
+
+## Tutup game dengan rapi. Kalau kelak game ditutup dari kode, misalnya dari menu,
+## panggil ini, jangan langsung get_tree().quit().
+##
+## Scene dilepas dan lagu dihentikan dulu, lalu game menunggu sebentar. Kalau langsung
+## keluar, server audio masih memegang lagu yang baru berhenti, dan Godot melapor
+## "resources still in use at exit".
+func keluar_game(kode: int = 0) -> void:
+	if _sedang_keluar:
+		return
+	_sedang_keluar = true
+	Conductor.berhenti()
+	get_tree().unload_current_scene()
+	# Abaikan skala waktu, supaya tetap keluar meski game sedang diperlambat atau dijeda.
+	await get_tree().create_timer(JEDA_KELUAR, true, false, true).timeout
+	get_tree().quit(kode)
 
 
 ## Kembalikan data permanen ke kondisi permainan baru.

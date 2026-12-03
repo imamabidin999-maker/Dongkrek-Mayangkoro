@@ -77,3 +77,11 @@ func test_bus_audio_musik_dan_efek_terpasang() -> void:
 		assert_ne(i, -1, "bus %s ada" % nama)
 		if i != -1:
 			assert_eq(AudioServer.get_bus_send(i), &"Master", "bus %s dikirim ke Master" % nama)
+
+
+func test_menutup_jendela_lewat_game_state() -> void:
+	# Kalau Godot langsung keluar saat jendela ditutup, lagu yang sedang diputar
+	# tertinggal di server audio. GameState.keluar_game() menghentikannya dulu.
+	assert_false(ProjectSettings.get_setting("application/config/auto_accept_quit", true),
+		"auto_accept_quit dimatikan supaya menutup jendela sampai ke GameState")
+	assert_true(GameState.has_method("keluar_game"))

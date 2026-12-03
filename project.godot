@@ -15,6 +15,7 @@ config/description="Action roguelite 2D berlatar ritual Dongkrek di Mejayan, Mad
 run/main_scene="res://scenes/ruang_uji/ruang_uji.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
+config/auto_accept_quit=false
 config/icon="res://assets/art/ikon/ikon_game.png"
 
 [autoload]
