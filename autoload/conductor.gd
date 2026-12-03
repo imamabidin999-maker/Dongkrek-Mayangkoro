@@ -23,9 +23,10 @@ signal lagu_berganti(lagu: DataLagu)
 
 const PATH_TUNING: String = "res://data/tuning/ritme.tres"
 const BUS_MUSIK: StringName = &"Musik"
-## Waktu sejak audio terakhir dicampur tidak dipercaya lebih dari ini (detik),
-## misalnya kalau benang audio sempat tersendat.
-const SEJAK_CAMPUR_MAKS: float = 0.05
+## Waktu sejak audio terakhir dicampur tidak dipercaya lebih dari ini (detik), untuk
+## berjaga kalau benang audio tersendat. Harus lebih panjang dari selang campuran
+## driver: sekitar 10 ms di driver sungguhan, tapi 93 ms di driver Dummy (headless).
+const SEJAK_CAMPUR_MAKS: float = 0.1
 
 var tuning: TuningRitme = load(PATH_TUNING) as TuningRitme
 ## Lagu yang sedang diputar, atau null.
@@ -39,8 +40,8 @@ var latensi_tes: float = NAN
 var _jam: JamLagu = null
 var _latensi: float = 0.0
 var _sisa_segarkan: float = 0.0
-var _posisi_mulai: float = 0.0
-var _audio_jalan: bool = false
+## Posisi mentah terakhir yang dibaca dari pemutar, dipakai lagi selama pemutar tidak jalan.
+var _posisi_terakhir: float = 0.0
 
 
 func _ready() -> void:
@@ -59,12 +60,13 @@ func putar(data: DataLagu, dari: float = 0.0) -> void:
 	_jam = JamLagu.new(data)
 	_latensi = _baca_latensi()
 	_sisa_segarkan = tuning.latensi_segarkan
-	_posisi_mulai = dari
-	_audio_jalan = false
+	_posisi_terakhir = dari - _latensi
 	if is_nan(posisi_tes) and data.stream != null:
 		pemutar.stream = data.stream
 		pemutar.play(dari)
-	_jam.atur_ulang(_posisi_mentah())
+	# Titik mulainya `dari`, bukan posisi yang terbaca sesudah play(): posisi itu sudah
+	# sedikit di depan karena diisi resampler, jadi ketukan di titik mulai bisa terlewat.
+	_jam.atur_ulang(dari - _latensi)
 	lagu_berganti.emit(data)
 	_pancarkan_ketukan(0.0)
 
@@ -134,12 +136,10 @@ func _baca_latensi() -> float:
 func _posisi_mentah() -> float:
 	if not is_nan(posisi_tes):
 		return posisi_tes - _latensi
-	var posisi: float = pemutar.get_playback_position()
-	if not _audio_jalan:
-		# Sebelum potongan audio pertama dicampur, posisi masih di titik mulai, dan
-		# waktu sejak campuran terakhir belum ada hubungannya dengan lagu ini.
-		if posisi <= _posisi_mulai:
-			return _posisi_mulai - _latensi
-		_audio_jalan = true
-	var sejak: float = minf(AudioServer.get_time_since_last_mix(), SEJAK_CAMPUR_MAKS)
-	return posisi + sejak - _latensi
+	# Lagu tanpa audio, sudah habis, atau sedang dijeda: posisi terakhir dipakai lagi,
+	# jadi waktu lagu diam di tempat. Kalau dikembalikan ke titik mulai, JamLagu akan
+	# mengira lagunya berputar ulang.
+	if pemutar.playing:
+		var sejak: float = minf(AudioServer.get_time_since_last_mix(), SEJAK_CAMPUR_MAKS)
+		_posisi_terakhir = pemutar.get_playback_position() + sejak - _latensi
+	return _posisi_terakhir

@@ -142,3 +142,61 @@ func test_waktu_lagu_sungguhan_tidak_pernah_mundur() -> void:
 		sebelumnya = sekarang
 	assert_eq(mundur, 0)
 	assert_gt(sebelumnya, 0.3)
+
+
+func test_ketukan_nol_dipancarkan_saat_lagu_sungguhan_mulai() -> void:
+	# Begitu play() dipanggil, posisi playback OGG sudah sedikit di depan nol (diisi
+	# resampler) walau belum ada audio yang dicampur. Ketukan di titik mulai tetap milik lagu ini.
+	var diterima: Array[int] = []
+	var catat := func(n: int) -> void: diterima.append(n)
+	Conductor.ketukan.connect(catat)
+	Conductor.putar(DataLagu.dari_file(PATH_KAMPUNG))
+	Conductor.ketukan.disconnect(catat)
+	assert_eq(diterima, [0] as Array[int], "ketukan 0 langsung dipancarkan saat lagu mulai")
+
+
+func test_waktu_lagu_sungguhan_maju_mulus_walau_audio_dicampur_per_potongan() -> void:
+	# Driver Dummy mencampur audio per 93 ms. Di antara dua campuran, waktu lagu harus
+	# tetap maju seiring jam dinding, bukan membeku lalu melompat.
+	Conductor.putar(DataLagu.dari_file(PATH_KAMPUNG))
+	await wait_seconds(0.3)
+	var meleset: Array[String] = []
+	var jam_lalu: float = Conductor.waktu_sekarang()
+	var dinding_lalu: int = Time.get_ticks_usec()
+	for i: int in range(60):
+		await wait_physics_frames(1)
+		var jam: float = Conductor.waktu_sekarang()
+		var dinding: int = Time.get_ticks_usec()
+		var beda_ms: float = ((jam - jam_lalu) - (dinding - dinding_lalu) / 1e6) * 1000.0
+		if absf(beda_ms) > 10.0:
+			meleset.append("%+.0f" % beda_ms)
+		jam_lalu = jam
+		dinding_lalu = dinding
+	assert_lte(meleset.size(), 2, "frame yang langkah waktunya meleset lebih dari 10 ms dari jam dinding: " + ", ".join(meleset))
+
+
+func test_lagu_tanpa_audio_tidak_maju_sendiri() -> void:
+	# Tanpa audio yang diputar, waktu sejak campuran terakhir tidak berhubungan dengan
+	# lagu ini, jadi waktunya tetap di titik mulai.
+	Conductor.putar(DataLagu.buat(100.0))
+	await wait_seconds(0.2)
+	assert_eq(Conductor.waktu_sekarang(), 0.0)
+
+
+func test_jeda_di_tengah_lagu_menahan_waktu_tanpa_melompat() -> void:
+	# Saat game dijeda, pemutar lagu ikut dijeda. Waktu lagu harus berhenti di tempat,
+	# bukan dikira berputar ulang lalu melompat satu loop ke depan.
+	Conductor.putar(DataLagu.dari_file(PATH_KAMPUNG))
+	await wait_seconds(0.2)
+	Conductor.pemutar.seek(50.0)
+	await wait_seconds(0.3)
+	var sebelum: float = Conductor.waktu_sekarang()
+	Conductor.pemutar.stream_paused = true
+	await wait_seconds(0.3)
+	var saat_jeda: float = Conductor.waktu_sekarang()
+	Conductor.pemutar.stream_paused = false
+	await wait_seconds(0.3)
+	var sesudah: float = Conductor.waktu_sekarang()
+	assert_between(sebelum, 50.0, 50.6, "lagu sudah di detik 50-an")
+	assert_between(saat_jeda, sebelum, sebelum + 0.15, "waktu berhenti di tempat selama jeda")
+	assert_between(sesudah, saat_jeda, saat_jeda + 0.5, "lalu lanjut dari tempat yang sama")
