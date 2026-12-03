@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/perot/perot.gd" id="1_perot"]
 [ext_resource type="Resource" path="res://data/tuning/gerak_perot.tres" id="2_tuning"]
 [ext_resource type="Script" path="res://scenes/perot/tampilan_perot.gd" id="3_tampilan"]
+[ext_resource type="Script" path="res://scenes/perot/kamera_perot.gd" id="4_kamera"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kaki"]
 radius = 5.0
@@ -22,3 +23,4 @@ script = ExtResource("3_tampilan")
 [node name="Kamera" type="Camera2D" parent="."]
 process_callback = 0
 position_smoothing_enabled = true
+script = ExtResource("4_kamera")

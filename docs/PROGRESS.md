@@ -4,9 +4,13 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
 
 ## Fase 1: Gerak Perot (2 Desember 2026)
 
-- **Status:** perlu playtest. Semua kriteria terbukti lewat tes dan screenshot, tapi rasa geraknya hanya bisa kamu nilai sendiri.
+- **Status:** perlu playtest ulang, khusus kamera. Gerak, dash, dan arah hadap sudah dinyatakan pas.
+- **Hasil playtest (3 Desember 2026):** kecepatan lari, mulai dan berhenti, dash, antrean dash, arah serong, dan bayangan dash sudah pas, dan tidak ada yang terasa nyangkut. Gerak bebas arah dengan stik analog dipertahankan. Kamera terasa kaku, jadi diubah:
+  - Pengukuran setelan lama: saat Perot berlari, kamera tertinggal 15 px di belakangnya, dan kembali ke tengah dalam 0,28 detik. Akibatnya layar memperlihatkan lebih banyak bagian di belakang Perot daripada di depannya.
+  - Sekarang kamera melihat ke depan. Titik bidiknya digeser ke arah Perot berjalan (`kamera_lead`: 0 → 48 px), dan kamera mengikuti lebih lembut (`kamera_kehalusan`: 10 → 6). Hasil ukur: saat berlari, kamera 21 px di depan Perot, dan kembali ke tengah dalam 0,55 detik setelah Perot berhenti.
+  - Tes baru memastikan kamera berada di depan Perot saat berjalan dan kembali ke tengah saat diam. Tes ini gagal dengan setelan lama.
 - **Yang dikerjakan:**
-  - Semua angka gerak dikumpulkan di satu Resource, `data/tuning/gerak_perot.tres` (kelas `TuningGerak`). Isinya: jalan 180 px/detik, kecepatan penuh dalam 0,08 detik, berhenti dalam 0,06 detik, toleransi diagonal 0,1 detik, dash 80 px dalam 0,15 detik, kebal 0,2 detik, jeda 0,35 detik, dua dash beruntun, antrean tombol 0,1 detik, koreksi sudut 4 px, dan kehalusan kamera 10.
+  - Semua angka gerak dikumpulkan di satu Resource, `data/tuning/gerak_perot.tres` (kelas `TuningGerak`). Isinya: jalan 180 px/detik, kecepatan penuh dalam 0,08 detik, berhenti dalam 0,06 detik, toleransi diagonal 0,1 detik, dash 80 px dalam 0,15 detik, kebal 0,2 detik, jeda 0,35 detik, dua dash beruntun, antrean tombol 0,1 detik, koreksi sudut 4 px, kehalusan kamera 6, dan kamera melihat ke depan sejauh 48 px.
   - Logika dash (`PengaturDash`) dan hitungan jalan (`GerakJalan`) dibuat tanpa fisika, jadi bisa dites dengan waktu buatan.
   - Perot sebagai CharacterBody2D mode melayang: bergerak 8 arah dengan akselerasi singkat, dash yang membuat kebal, dan langsung kembali ke kecepatan jalan setelah dash tanpa meluncur.
   - Kamera mengikuti dengan halus di langkah fisika dan berhenti di tepi ruangan.
@@ -56,7 +60,7 @@ Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
   10. Saat berbelok cepat, apakah arah hadap sprite terasa pas? Coba juga lepas tombol diagonal: Perot seharusnya tetap menghadap serong.
   11. Dash menyerempet sudut balok atau tiang: apakah lolosnya terasa wajar, atau malah seperti melompat? Jaraknya diatur oleh `dash_koreksi_sudut`.
 - **Pertanyaan terbuka:**
-  - Gerak bebas arah dengan stik analog sudah sesuai keinginanmu, atau harus dikunci ke 8 arah saja?
+  - Kalau kamera masih terasa kaku atau patah-patah setelah perubahan ini, penyebabnya mungkin kamera bergeser per piksel game (di layar 1280×720, satu piksel game sama dengan dua piksel layar). Ada teknik kamera subpiksel yang membuat geser layar lebih mulus, tapi teknik ini mengubah cara game digambar, jadi dikerjakan sebagai langkah terpisah kalau memang dibutuhkan.
   - Tabrakan batu di ruang uji masih kotak penuh 16×16, padahal gambarnya lebih kecil. Ini dirapikan bersama template ruangan di Fase 5.
   - Dinding masih berupa ubin datar, jadi kalau Perot mendekati dinding dari sebelah atasnya, badannya tergambar di atas dinding. Urutan gambar berdasarkan posisi vertikal (y-sort) untuk dinding dan properti tinggi dikerjakan bersama template ruangan di Fase 5.
 

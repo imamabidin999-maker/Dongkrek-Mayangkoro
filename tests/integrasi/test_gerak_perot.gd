@@ -209,3 +209,23 @@ func test_dash_menurun_ke_balok_tidak_berhenti_mati_dan_tidak_menembus() -> void
 	assert_gt(p.distance_to(awal), 20.0, "dash tetap bergerak setelah menyentuh balok")
 	var titik_terdekat := Vector2(clampf(p.x, balok.position.x, balok.end.x), clampf(p.y, balok.position.y, balok.end.y))
 	assert_gt(p.distance_to(titik_terdekat), JARI_JARI_KAKI - 0.1, "kaki Perot tidak masuk ke dalam balok")
+
+
+func test_kamera_melihat_ke_depan_saat_berjalan() -> void:
+	perot.kamera.make_current()
+	await wait_physics_frames(5)
+	perot.arah_input_tes = Vector2.RIGHT
+	await wait_physics_frames(90)
+	var depan: float = perot.kamera.get_screen_center_position().x - perot.global_position.x
+	assert_gt(depan, 8.0, "kamera berada di depan Perot, ke arah ia berjalan")
+	perot.arah_input_tes = Vector2.ZERO
+
+
+func test_kamera_kembali_ke_tengah_saat_perot_diam() -> void:
+	perot.kamera.make_current()
+	perot.arah_input_tes = Vector2.DOWN
+	await wait_physics_frames(60)
+	perot.arah_input_tes = Vector2.ZERO
+	await wait_physics_frames(150)
+	var selisih: Vector2 = perot.kamera.get_screen_center_position() - perot.global_position
+	assert_lt(selisih.length(), 1.5, "kamera kembali ke tengah setelah Perot berhenti")

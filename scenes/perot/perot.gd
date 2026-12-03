@@ -32,10 +32,6 @@ func _enter_tree() -> void:
 		dash = PengaturDash.new(tuning)
 
 
-func _ready() -> void:
-	kamera.position_smoothing_speed = tuning.kamera_kehalusan
-
-
 func _physics_process(delta: float) -> void:
 	var arah_input: Vector2
 	var tekan_dash: bool

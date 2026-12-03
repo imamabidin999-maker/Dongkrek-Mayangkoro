@@ -15,4 +15,5 @@ dash_jeda = 0.35
 dash_jumlah = 2
 dash_antrean = 0.1
 dash_koreksi_sudut = 4.0
-kamera_kehalusan = 10.0
+kamera_kehalusan = 6.0
+kamera_lead = 48.0

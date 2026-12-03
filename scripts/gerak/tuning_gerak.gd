@@ -34,8 +34,12 @@ extends Resource
 @export var dash_koreksi_sudut: float = 4.0
 
 @export_group("Kamera")
-## Kecepatan kamera menyusul Perot. Makin besar, makin rapat mengikuti.
-@export var kamera_kehalusan: float = 10.0
+## Kecepatan kamera menyusul titik bidiknya. Makin kecil, makin lembut dan makin
+## tertinggal. Makin besar, makin rapat dan kaku.
+@export var kamera_kehalusan: float = 6.0
+## Seberapa jauh titik bidik kamera digeser ke depan, ke arah Perot berjalan,
+## saat kecepatan penuh (piksel). Nol berarti kamera selalu membidik Perot.
+@export var kamera_lead: float = 48.0
 
 
 func kecepatan_dash() -> float:
