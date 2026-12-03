@@ -2,8 +2,49 @@
 
 [ext_resource type="Script" path="res://scenes/ruang_uji/ruang_uji.gd" id="1_ruang"]
 [ext_resource type="PackedScene" path="res://scenes/perot/perot.tscn" id="2_perot"]
+[ext_resource type="Script" path="res://scenes/ruang_uji/umpan_balik_ritme.gd" id="3_umpan"]
+[ext_resource type="Theme" path="res://scenes/ui/tema_sementara.tres" id="4_tema"]
 
 [node name="RuangUji" type="Node2D"]
 script = ExtResource("1_ruang")
 
 [node name="Perot" parent="." instance=ExtResource("2_perot")]
+
+[node name="UmpanBalikRitme" type="Node" parent="." node_paths=PackedStringArray("label")]
+script = ExtResource("3_umpan")
+label = NodePath("../Hud/Nilai")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Lagu" type="Label" parent="Hud"]
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 320.0
+offset_bottom = 17.0
+theme = ExtResource("4_tema")
+
+[node name="Status" type="Label" parent="Hud"]
+offset_left = 6.0
+offset_top = 17.0
+offset_right = 320.0
+offset_bottom = 45.0
+theme = ExtResource("4_tema")
+theme_override_colors/font_color = Color(0.718, 0.749, 0.816, 1)
+
+[node name="Nilai" type="Label" parent="Hud"]
+offset_left = 220.0
+offset_top = 40.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme = ExtResource("4_tema")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Kontrol" type="Label" parent="Hud"]
+offset_left = 6.0
+offset_top = 342.0
+offset_right = 634.0
+offset_bottom = 356.0
+theme = ExtResource("4_tema")
+theme_override_colors/font_color = Color(0.718, 0.749, 0.816, 1)
+text = "RUANG_UJI_KONTROL"

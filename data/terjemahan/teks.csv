@@ -1,3 +1,27 @@
-keys,id,en
-JUDUL_GAME,Dongkrek: Mayangkoro,Dongkrek: Mayangkoro
-SUBJUDUL_FONDASI,Fondasi proyek siap,Project foundation ready
+keys,id,en,_status
+JUDUL_GAME,Dongkrek: Mayangkoro,Dongkrek: Mayangkoro,
+SUBJUDUL_FONDASI,Fondasi proyek siap,Project foundation ready,
+AKSI_DUNG,Dung,Dung,DRAF
+AKSI_KREK,Krek,Krek,DRAF
+NILAI_PAS,Pas!,On beat!,DRAF
+NILAI_HAMPIR,Hampir,Close,DRAF
+NILAI_MELESET,Meleset,Off beat,DRAF
+NILAI_BARIS,%s: %s (%+d ms),%s: %s (%+d ms),DRAF
+LAGU_KAMPUNG_MEJAYAN,Kampung Mejayan,Mejayan Village,DRAF
+LAGU_KETUKAN,Dung-krek polos,Plain dung-krek,DRAF
+LAGU_KALIBRASI,Ketukan kalibrasi,Calibration beat,DRAF
+RUANG_UJI_LAGU,%s · %d BPM,%s · %d BPM,DRAF
+RUANG_UJI_KONTROL,F1 kunang-kunang · F2 kalibrasi · F3 ganti lagu,F1 firefly · F2 calibrate · F3 change song,DRAF
+RUANG_UJI_PENANDA_NYALA,Kunang-kunang: nyala,Firefly: on,DRAF
+RUANG_UJI_PENANDA_MATI,Kunang-kunang: mati,Firefly: off,DRAF
+RUANG_UJI_OFFSET,Offset kalibrasi: %+d ms,Calibration offset: %+d ms,DRAF
+KALIBRASI_JUDUL,Kalibrasi ketukan,Beat calibration,DRAF
+KALIBRASI_PETUNJUK,"Dengarkan kendangnya, lalu tekan Dung atau Krek pas di setiap ketukan. %d tekanan pertama cuma pemanasan.",Listen to the drum and press Dung or Krek right on every beat. The first %d presses are just a warm-up.,DRAF
+KALIBRASI_HITUNG,%d / %d,%d / %d,DRAF
+KALIBRASI_HASIL_TELAT,Rata-rata tekananmu %d ms sesudah ketukan.,On average you press %d ms after the beat.,DRAF
+KALIBRASI_HASIL_CEPAT,Rata-rata tekananmu %d ms sebelum ketukan.,On average you press %d ms before the beat.,DRAF
+KALIBRASI_HASIL_PAS,Tekananmu sudah jatuh tepat di ketukan.,Your presses already land right on the beat.,DRAF
+KALIBRASI_TERSIMPAN,Sudah disimpan. Penilaian ketukan ikut menyesuaikan.,Saved. Beat judging now accounts for it.,DRAF
+KALIBRASI_BERANTAKAN,"Tekanannya belum ajek, jadi belum disimpan. Coba sekali lagi.","Your presses were too uneven, so nothing was saved. Try once more.",DRAF
+KALIBRASI_KONTROL_UKUR,Esc untuk batal,Esc to cancel,DRAF
+KALIBRASI_KONTROL_SELESAI,E untuk mengulang · Esc untuk kembali,E to retry · Esc to go back,DRAF

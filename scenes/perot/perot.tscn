@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://data/tuning/gerak_perot.tres" id="2_tuning"]
 [ext_resource type="Script" path="res://scenes/perot/tampilan_perot.gd" id="3_tampilan"]
 [ext_resource type="Script" path="res://scenes/perot/kamera_perot.gd" id="4_kamera"]
+[ext_resource type="PackedScene" path="res://scenes/penanda/kunang_kunang.tscn" id="5_kunang"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kaki"]
 radius = 5.0
@@ -24,3 +25,6 @@ script = ExtResource("3_tampilan")
 process_callback = 0
 position_smoothing_enabled = true
 script = ExtResource("4_kamera")
+
+[node name="KunangKunang" parent="." instance=ExtResource("5_kunang")]
+position = Vector2(-12, -27)

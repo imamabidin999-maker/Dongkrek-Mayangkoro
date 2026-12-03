@@ -32,14 +32,20 @@ extends Resource
 @export_range(0.0, 1.0) var kalibrasi_porsi_sah: float = 0.66
 ## Offset kalibrasi dibatasi sejauh ini, ke depan atau ke belakang (detik).
 @export var kalibrasi_offset_maks: float = 0.25
+## Hasil kalibrasi sekecil ini dilaporkan ke pemain sebagai sudah pas (detik).
+@export var kalibrasi_ambang_pas: float = 0.01
 
 @export_group("Kunang-kunang")
 ## Lama denyut memudar setelah ketukan, dalam ketukan.
 @export var denyut_lama: float = 0.4
-## Seberapa besar kunang-kunang membesar di puncak denyut. 0,5 berarti 50% lebih besar.
-@export var denyut_skala: float = 0.6
-## Terang cahaya saat tidak berdenyut (0..1).
+## Terang saat tidak berdenyut (0..1).
 @export_range(0.0, 1.0) var denyut_redup: float = 0.3
+## Jari-jari cahaya di sekitar kunang-kunang saat redup, dalam piksel.
+@export var cahaya_jari: float = 14.0
+## Seberapa lebar cahayanya membesar di puncak denyut. 0,5 berarti 50% lebih lebar.
+@export var denyut_skala: float = 0.6
+## Kuat cahaya tepat di ketukan kuat. Saat redup, kuatnya ikut turun ke denyut_redup.
+@export var cahaya_energi: float = 0.7
 
 @export_group("Jam lagu")
 ## Latensi keluaran audio dibaca ulang setiap selang ini (detik). Membacanya mahal,
