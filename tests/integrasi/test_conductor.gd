@@ -119,6 +119,26 @@ func test_berhenti_di_tengah_sinyal_ketukan_tidak_merusak() -> void:
 	assert_eq(diterima, [1] as Array[int], "setelah lagu dihentikan, ketukan sisanya tidak dipancarkan")
 
 
+func test_memutar_ulang_lagu_yang_sama_di_tengah_sinyal_membuang_ketukan_lama() -> void:
+	# Misalnya layar kalibrasi yang memutar ulang objek lagunya sendiri.
+	var lagu := DataLagu.buat(100.0)
+	_mulai_buatan(lagu)
+	var diterima: Array[int] = []
+	var sekali: Array[bool] = [false]
+	var ulang := func(n: int) -> void:
+		diterima.append(n)
+		if n == 2 and not sekali[0]:
+			sekali[0] = true
+			Conductor.posisi_tes = 0.0
+			Conductor.putar(lagu)
+	Conductor.ketukan.connect(ulang)
+	Conductor.posisi_tes = 3.0  # ketukan 1 sampai 5 lewat sekaligus
+	Conductor._process(DT)
+	Conductor.ketukan.disconnect(ulang)
+	assert_eq(diterima, [1, 2, 0] as Array[int],
+		"sesudah diputar ulang, hanya ketukan 0 dari putaran baru yang dipancarkan")
+
+
 func test_memutar_lagu_sungguhan_di_bus_musik() -> void:
 	var lagu := DataLagu.dari_file(PATH_KAMPUNG)
 	assert_not_null(lagu)

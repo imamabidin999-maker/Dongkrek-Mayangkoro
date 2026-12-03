@@ -120,13 +120,15 @@ func _process(delta: float) -> void:
 
 
 func _pancarkan_ketukan(delta: float) -> void:
-	for n: int in _jam.ketukan_baru(waktu_sekarang(), delta):
-		var kini: DataLagu = lagu
+	var jam: JamLagu = _jam
+	for n: int in jam.ketukan_baru(waktu_sekarang(), delta):
 		ketukan.emit(n)
-		if posmod(n, kini.ketukan_per_birama) == 0:
-			birama.emit(floori(float(n) / kini.ketukan_per_birama))
-		if lagu != kini:
-			return  # lagu dihentikan atau diganti oleh penerima sinyal
+		if posmod(n, jam.lagu.ketukan_per_birama) == 0:
+			birama.emit(floori(float(n) / jam.lagu.ketukan_per_birama))
+		if _jam != jam:
+			# Penerima sinyal menghentikan lagu atau memutar lagu lagi, termasuk lagu yang
+			# sama dari awal. Sisa ketukan dari jam lama tidak berlaku lagi.
+			return
 
 
 func _baca_latensi() -> float:
