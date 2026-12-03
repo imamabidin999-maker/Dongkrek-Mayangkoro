@@ -2,9 +2,56 @@
 
 Setiap fase yang selesai dicatat di bawah ini, yang terbaru paling atas.
 
+## Fase 2: Conductor dan penanda ketukan (3 Desember 2026)
+
+- **Status:** perlu playtest. Ketiga kriteria sudah terbukti lewat tes, log, dan screenshot, tapi rasa ketukannya (jendela pas, kunang-kunang, kalibrasi) hanya bisa dinilai dengan telinga dan tanganmu.
+- **Yang dikerjakan:**
+  - `Conductor` memutar lagu di bus Musik dan menghitung waktu lagu dari posisi playback, ditambah waktu sejak audio terakhir dicampur, dikurangi latensi keluaran (cara di panduan Godot "Sync the gameplay with audio and music"). Dari waktu itu Conductor memancarkan sinyal `ketukan` dan `birama`. Waktu lagu terus maju melewati loop, tidak pernah mundur, dan diam di tempat saat game dijeda.
+  - Penilai ketukan (`PenilaiKetukan`) memberi pas, hampir, atau meleset. Jendela pas ±90 ms, hampir ±150 ms, dan offset kalibrasi pemain ikut dihitung. Sesuai `docs/ARAH-SENI.md`, Dung dinilai terhadap ketukan 1 dan 3 (bedug dan kendang dhe), Krek terhadap sela ketukan (korek). Semua angkanya di `data/tuning/ritme.tres`.
+  - Lagu: Kampung Mejayan 100 BPM diputar di ruang uji. Ada juga dua lagu sementara dari dung dan krek saja (100 dan 120 BPM) dan satu lagu kalibrasi. Tempo, panjang loop, dan pola denyut tiap lagu dibaca dari `.json` di sebelah `.ogg`-nya, dan tiap ruangan memilih lagunya sendiri lewat `lagu_ruangan`.
+  - Bunyi dung dan krek, masing-masing dengan versi khusus kalau pas, diputar di bus Efek.
+  - Kunang-kunang terbang di dekat kepala Perot dan berdenyut mengikuti kendang: terang dan besar di ketukan 1 dan 3, lebih kecil di 2 dan 4, lalu meredup. Gambarnya sprite 4 frame dari `tools/art` ditambah cahaya PointLight2D seperti di mockup. F1 menyalakan atau mematikannya, dan pilihannya disimpan.
+  - Layar kalibrasi (F2 di ruang uji): 4 tekanan pemanasan, lalu 16 tekanan yang dihitung. Tekanan yang jauh dari median dibuang, lalu rata-ratanya disimpan ke `user://pengaturan.cfg`. Kalau tekanannya berantakan, hasilnya tidak disimpan. Sengaja tanpa penanda yang berkedip, supaya yang diukur telinga, bukan mata.
+  - Ruang uji jadi berirama: Dung (J) dan Krek (K) langsung dinilai dengan bunyi dan teks beserta selisihnya dalam milidetik. F3 menggilir lagu 100 dan 120 BPM. HUD menampilkan lagu, tempo, status kunang-kunang, dan offset.
+  - Game sekarang ditutup dengan rapi lewat `GameState.keluar_game()`, supaya lagu yang sedang jalan tidak tertinggal di server audio saat keluar.
+  - Alat baru: `tools/godot/log_ketukan.gd` (log ketukan), pilihan `--setel` di alat screenshot, dan `tools/godot/atur_bus_audio.gd` (tata bus audio).
+- **Bukti:**
+  - `godot --headless --path . --import && godot --headless --path . -s res://addons/gut/gut_cmdln.gd` → `Scripts 21, Tests 161, Passing Tests 161, Asserts 515, ---- All tests passed! ----`, exit 0.
+  - Kriteria 1, penilaian ketukan dengan waktu buatan tanpa audio: `test_penilai_ketukan` (15 tes), `test_jam_lagu` (13), `test_kalibrasi` (9), dan sebagian besar `test_conductor`. Pas, hampir, dan meleset diperiksa tepat di batas jendelanya, termasuk offset kalibrasi dan lagu yang berputar ulang.
+  - Kriteria 2, log tiga menit: `godot --headless --path . -s res://tools/godot/log_ketukan.gd -- --detik=180` → `HASIL: LULUS (batas 15 ms)`, exit 0. Lagu Kampung Mejayan diputar 178,8 detik dan berputar ulang 2 kali. Ketukan 0 sampai 298 tercatat, tanpa ada yang terlewat atau dobel. Telat sinyal ketukan dibanding posisi audio paling jauh 8,28 ms (dari −8,28 sampai +8,26 ms, rata-rata +0,09 ms), atau sekitar setengah frame. Rata-rata 60 detik pertama +0,28 ms dan 60 detik terakhir −0,12 ms, jadi tidak ada pergeseran. Ketukan tepat di titik putar ulang (nomor 128 dan 256) telat 3,5 ms, sama seperti ketukan lain. Jam lagu Conductor tidak pernah berbeda lebih dari 0,035 ms dari posisi audio yang dihitung terpisah oleh alat log.
+  - Kriteria 3, screenshot penanda ketukan: `docs/gambar/fase2-kunang-kunang.png`. Isinya ruang uji penuh, lalu kunang-kunang yang diperbesar tepat di ketukan kuat, di ketukan lemah, dan di sela ketukan. Lagunya dibekukan di ketukan tertentu dengan `--setel`. Layar kalibrasi: `docs/gambar/fase2-kalibrasi.png`. Keduanya sudah dilihat.
+  - Tesnya dibuktikan tidak kosong. Kerusakan yang sengaja dibuat, satu per satu, ditangkap tesnya, antara lain: batas frame tersendat dicabut, offset tidak dibatasi, frame kunang-kunang terbalik, cahaya tidak ikut berdenyut, lagu kalibrasi tidak dihentikan, kunci terjemahan dihapus, dan setiap bagian dari cara keluar game.
+- **Bug yang ketemu dan sudah diperbaiki** (masing-masing dengan tes yang lebih dulu terbukti gagal):
+  1. Ketukan 0 tidak pernah dipancarkan di lagu sungguhan. Begitu `play()` dipanggil, posisi OGG sudah 0,0029 detik di depan karena diisi resampler, jadi Conductor menganggap ketukan di titik mulai sudah lewat. Ini juga terjadi di Windows. Sekarang titik mulainya diambil dari posisi yang diminta.
+  2. Jam lagu membeku lalu melompat sampai 38 ms. Driver audio headless mencampur per 93 ms, sedangkan batas "waktu sejak campuran terakhir" cuma 50 ms. Batasnya sekarang 100 ms.
+  3. Kalau game dijeda di tengah lagu, jam lagu dikira berputar ulang dan melompat satu loop (76,8 detik). Ketemu saat memperbaiki bug 2, sebelum sempat dipakai.
+  4. Menutup game saat lagu jalan memunculkan "2 resources still in use at exit". Percobaan pertama (melepas lagu di `_exit_tree` Conductor) tidak berhasil. Yang berhasil: hentikan lagu, lepas scene, tunggu 0,1 detik, baru keluar. Melepas scene langsung di tengah notifikasi tutup jendela membuat Godot crash, jadi langkahnya ditunda satu frame.
+- **Keputusan teknis:**
+  - Waktu lagu diambil dari posisi audio, bukan dari jumlah delta frame. Di log tiga menit, jam audio dan jam dinding berpisah 914 ms. Jam yang hanya menjumlahkan delta frame akan meleset dari musik sejauh itu.
+  - Sinyal ketukan dipancarkan di frame yang paling dekat dengan ketukannya (melihat ke depan setengah frame), jadi telatnya paling jauh sekitar setengah frame.
+  - Aksi pemain dinilai dari waktu lagu saat tombol ditekan, bukan dari sinyal ketukan terakhir.
+  - Offset kalibrasi dibatasi ±250 ms saat dipakai.
+  - Pengaturan perangkat (offset dan kunang-kunang) disimpan di `user://pengaturan.cfg`, terpisah dari simpanan permainan. Tes memakai file lain supaya pengaturanmu tidak tertimpa.
+  - Loop lagu diatur dari `.json` saat lagu dimuat, karena berkas `.import` tidak diubah.
+  - `auto_accept_quit` dimatikan. Kalau kelak ada menu Keluar, panggil `GameState.keluar_game()`, jangan `get_tree().quit()`.
+  - Semua teks baru lewat `data/terjemahan/teks.csv` dan ditandai DRAF di kolom `_status`. Tes baru memastikan setiap kunci yang dipakai kode, scene, nama lagu, dan tingkat penilaian punya terjemahan Indonesia dan Inggris.
+- **Yang perlu kamu rasakan saat playtest** (tekan F5 dan pakai headphone kalau bisa):
+  1. Kalibrasi dulu dengan F2. Apakah 20 tekanan terlalu banyak? Apakah hasil "sekian ms sesudah ketukan" terasa masuk akal?
+  2. Sesudah kalibrasi, tekan Dung (J) di ketukan 1 dan 3. Apakah jendela pas ±90 ms terlalu longgar atau terlalu ketat? Angkanya `jendela_pas` dan `jendela_hampir` di `data/tuning/ritme.tres`.
+  3. Dung hanya di ketukan 1 dan 3: terasa terlalu jarang? Bisa ditambah ke ketukan 2 dan 4 lewat `dung_sasaran` tanpa mengubah kode.
+  4. Krek (K) di sela ketukan: gampang ditemukan atau malah membingungkan?
+  5. Kunang-kunang: cukup terlihat? Terlalu kecil saat redup? Cahayanya mengganggu wajah Perot atau tidak?
+  6. Bunyi dung dan krek dibanding musik: terlalu pelan atau terlalu keras?
+  7. Tekan F3 untuk 120 BPM. Masih bisa diikuti?
+  8. Kamera dari Fase 1 (sekarang melihat ke depan): masih terasa kaku?
+  9. Kalau sempat, jalankan log ketukan di Windows dengan audio sungguhan: `godot --path . -s res://tools/godot/log_ketukan.gd -- --detik=180`, lalu kirim ringkasan yang muncul di akhir.
+- **Pertanyaan terbuka:**
+  - Semua pengukuran di sini memakai driver audio Dummy di Linux. Latensi keluaran WASAPI di Windows belum pernah diukur, jadi kalau penilaian terasa telat atau terlalu cepat walau sudah kalibrasi, log di poin 9 akan membantu.
+  - Di setiap campuran audio ada jendela sekitar 0,3 ms ketika waktu sejak campuran sudah di-reset tapi posisi playback belum naik. Kalau jam lagu dibaca tepat di jendela itu, Conductor menahan waktunya di nilai sebelumnya, jadi ketukan bisa telat paling jauh satu frame. Kejadiannya jarang, dan di log tiga menit tidak sampai mendekati batas 15 ms.
+
 ## Fase 1: Gerak Perot (2 Desember 2026)
 
-- **Status:** perlu playtest ulang, khusus kamera. Gerak, dash, dan arah hadap sudah dinyatakan pas.
+- **Status:** selesai. Gerak, dash, dan arah hadap sudah dinyatakan pas. Kamera versi baru (melihat ke depan) belum sempat dirasakan ulang karena kita langsung lanjut ke Fase 2, jadi pengecekannya dibawa ke daftar playtest Fase 2.
 - **Hasil playtest (3 Desember 2026):** kecepatan lari, mulai dan berhenti, dash, antrean dash, arah serong, dan bayangan dash sudah pas, dan tidak ada yang terasa nyangkut. Gerak bebas arah dengan stik analog dipertahankan. Kamera terasa kaku, jadi diubah:
   - Pengukuran setelan lama: saat Perot berlari, kamera tertinggal 15 px di belakangnya, dan kembali ke tengah dalam 0,28 detik. Akibatnya layar memperlihatkan lebih banyak bagian di belakang Perot daripada di depannya.
   - Sekarang kamera melihat ke depan. Titik bidiknya digeser ke arah Perot berjalan (`kamera_lead`: 0 → 48 px), dan kamera mengikuti lebih lembut (`kamera_kehalusan`: 10 → 6). Hasil ukur: saat berlari, kamera 21 px di depan Perot, dan kembali ke tengah dalam 0,55 detik setelah Perot berhenti.
