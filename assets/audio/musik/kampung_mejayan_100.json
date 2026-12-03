@@ -8,6 +8,12 @@
   "panjang_detik": 76.8,
   "ketukan_pertama_detik": 0.0,
   "loop": true,
+  "denyut": [
+    1.0,
+    0.45,
+    1.0,
+    0.45
+  ],
   "kenyaringan_lufs": -16.0,
   "catatan": "Dibuat oleh tools/audio. Dung (bedug + kendang) di ketukan 1 dan 3, krek (korek) di sela ketukan. Interpretasi sintesis, bukan rekaman sanggar."
 }

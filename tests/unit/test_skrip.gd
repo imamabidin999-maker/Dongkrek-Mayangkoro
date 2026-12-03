@@ -28,7 +28,7 @@ func test_semua_scene_punya_uid() -> void:
 	var tanpa_uid: Array[String] = []
 	# Dibaca langsung dari baris pertama file, karena ResourceLoader.get_resource_uid
 	# bisa mengambil UID dari cache Godot walaupun file-nya sendiri belum punya UID.
-	for path: String in _cari("res://scenes", ".tscn") + _cari("res://data", ".tres"):
+	for path: String in _cari("res://scenes", ".tscn") + _cari("res://data", ".tres") + ["res://default_bus_layout.tres"]:
 		var baris_pertama: String = FileAccess.get_file_as_string(path).get_slice("\n", 0)
 		if not baris_pertama.contains("uid=\"uid://"):
 			tanpa_uid.append(path)

@@ -210,7 +210,10 @@ def simpan_ogg(stereo: np.ndarray, path: Path, kualitas: int = 5) -> Path:
     return path
 
 
-def simpan_meta(lagu: Lagu, path: Path, lufs: float, catatan: str) -> None:
+def simpan_meta(lagu: Lagu, path: Path, lufs: float, catatan: str,
+                denyut: list[float] | None = None) -> None:
+    """Tulis data irama lagu. `denyut` = kekuatan denyut kunang-kunang per ketukan
+    dalam satu birama (0..1), mengikuti pukulan kendang."""
     meta = {
         "nama": lagu.nama,
         "bpm": lagu.bpm,
@@ -221,6 +224,7 @@ def simpan_meta(lagu: Lagu, path: Path, lufs: float, catatan: str) -> None:
         "panjang_detik": round(lagu.panjang_sampel / SR, 6),
         "ketukan_pertama_detik": 0.0,
         "loop": True,
+        "denyut": denyut if denyut is not None else [1.0] * lagu.ketukan_per_birama,
         "kenyaringan_lufs": round(lufs, 1),
         "catatan": catatan,
     }

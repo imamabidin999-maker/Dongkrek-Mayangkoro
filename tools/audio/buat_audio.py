@@ -5,7 +5,10 @@ Jalankan dari akar repo:
     python3 tools/audio/buat_audio.py --stem     # ditambah stem per kelompok instrumen
 
 Hasil:
-- assets/audio/musik/<lagu>.ogg dan <lagu>.json (tempo, panjang loop, kenyaringan)
+- assets/audio/musik/<lagu>_<bpm>.ogg dan .json (tempo, panjang loop, denyut kendang, kenyaringan)
+  - kampung_mejayan_100: lagu ruang pertarungan Kampung Mejayan
+  - ketukan_100 dan ketukan_120: lagu sementara dari bunyi dung dan krek saja
+  - kalibrasi_100: ketukan polos untuk layar kalibrasi
 - assets/audio/sfx/*.wav
 
 Butuh Python 3 dengan numpy dan scipy, serta ffmpeg dengan libvorbis.
@@ -24,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import instrumen as I  # noqa: E402
 import lagu_kampung  # noqa: E402
+import lagu_ketukan  # noqa: E402
 from sekuens import (frek, kenyaringan_lufs, master, render, simpan_meta,  # noqa: E402
                      simpan_ogg, simpan_wav)
 
@@ -33,6 +37,14 @@ SFX = AKAR / "assets" / "audio" / "sfx"
 
 CATATAN_LAGU = ("Dibuat oleh tools/audio. Dung (bedug + kendang) di ketukan 1 dan 3, "
                 "krek (korek) di sela ketukan. Interpretasi sintesis, bukan rekaman sanggar.")
+CATATAN_KETUKAN = ("Lagu sementara dari tools/audio. Dung (bedug + kendang dhe) di ketukan 1 dan 3, "
+                   "kendang tak di ketukan 2 dan 4, krek (korek) di sela ketukan.")
+CATATAN_KALIBRASI = ("Ketukan polos dari tools/audio untuk layar kalibrasi: kendang dhe dan "
+                     "kentongan di setiap ketukan, ketukan 1 sedikit lebih keras.")
+# Denyut kunang-kunang per ketukan dalam satu birama, mengikuti kendang:
+# dhe (kuat) di ketukan 1 dan 3, tak (lemah) di ketukan 2 dan 4.
+DENYUT_KENDANG = [1.0, 0.45, 1.0, 0.45]
+DENYUT_KALIBRASI = [1.0, 0.7, 0.7, 0.7]
 
 
 def _campur(*bagian: tuple[np.ndarray, float], durasi: float | None = None) -> np.ndarray:
@@ -84,14 +96,22 @@ def main() -> None:
     a = arg.parse_args()
 
     lagu = lagu_kampung.buat()
-    periksa_kisi(lagu)
-    stereo = master(render(lagu))
-    lufs = kenyaringan_lufs(stereo)
-    puncak = 20 * np.log10(np.max(np.abs(stereo)))
-    simpan_ogg(stereo, MUSIK / f"{lagu.nama}_{int(lagu.bpm)}.ogg")
-    simpan_meta(lagu, MUSIK / f"{lagu.nama}_{int(lagu.bpm)}.json", lufs, CATATAN_LAGU)
-    print(f"{lagu.nama}: {lagu.panjang_sampel} sampel ({lagu.panjang_sampel / I.SR:.2f} dtk), "
-          f"{lufs:.1f} LUFS, puncak {puncak:.2f} dBFS")
+    daftar = [
+        (lagu, CATATAN_LAGU, DENYUT_KENDANG),
+        (lagu_ketukan.buat_ketukan(100), CATATAN_KETUKAN, DENYUT_KENDANG),
+        (lagu_ketukan.buat_ketukan(120), CATATAN_KETUKAN, DENYUT_KENDANG),
+        (lagu_ketukan.buat_kalibrasi(100), CATATAN_KALIBRASI, DENYUT_KALIBRASI),
+    ]
+    for l, catatan, denyut in daftar:
+        periksa_kisi(l)
+        stereo = master(render(l))
+        lufs = kenyaringan_lufs(stereo)
+        puncak = 20 * np.log10(np.max(np.abs(stereo)))
+        nama_file = f"{l.nama}_{int(l.bpm)}"
+        simpan_ogg(stereo, MUSIK / f"{nama_file}.ogg")
+        simpan_meta(l, MUSIK / f"{nama_file}.json", lufs, catatan, denyut)
+        print(f"{nama_file}: {l.panjang_sampel} sampel ({l.panjang_sampel / I.SR:.2f} dtk), "
+              f"{lufs:.1f} LUFS, puncak {puncak:.2f} dBFS")
 
     if a.stem:
         # .gdignore supaya Godot tidak mengimpor stem sebagai aset game

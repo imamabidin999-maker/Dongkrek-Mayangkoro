@@ -68,3 +68,12 @@ func test_teks_lewat_sistem_terjemahan() -> void:
 func test_bahasa_bawaan_indonesia_apa_pun_locale_sistemnya() -> void:
 	assert_eq(TranslationServer.get_locale(), "id",
 		"game dibuka dalam bahasa Indonesia, pilihan bahasa lain menyusul di Fase 11")
+
+
+func test_bus_audio_musik_dan_efek_terpasang() -> void:
+	# Ditulis oleh tools/godot/atur_bus_audio.gd ke default_bus_layout.tres.
+	for nama: StringName in [&"Musik", &"Efek"]:
+		var i: int = AudioServer.get_bus_index(nama)
+		assert_ne(i, -1, "bus %s ada" % nama)
+		if i != -1:
+			assert_eq(AudioServer.get_bus_send(i), &"Master", "bus %s dikirim ke Master" % nama)

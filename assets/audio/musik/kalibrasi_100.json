@@ -1,0 +1,19 @@
+{
+  "nama": "kalibrasi",
+  "bpm": 100,
+  "ketukan_per_birama": 4,
+  "jumlah_birama": 8,
+  "panjang_sampel": 846720,
+  "sample_rate": 44100,
+  "panjang_detik": 19.2,
+  "ketukan_pertama_detik": 0.0,
+  "loop": true,
+  "denyut": [
+    1.0,
+    0.7,
+    0.7,
+    0.7
+  ],
+  "kenyaringan_lufs": -16.0,
+  "catatan": "Ketukan polos dari tools/audio untuk layar kalibrasi: kendang dhe dan kentongan di setiap ketukan, ketukan 1 sedikit lebih keras."
+}

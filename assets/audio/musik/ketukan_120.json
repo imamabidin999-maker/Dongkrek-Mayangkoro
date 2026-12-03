@@ -1,0 +1,19 @@
+{
+  "nama": "ketukan",
+  "bpm": 120,
+  "ketukan_per_birama": 4,
+  "jumlah_birama": 8,
+  "panjang_sampel": 705600,
+  "sample_rate": 44100,
+  "panjang_detik": 16.0,
+  "ketukan_pertama_detik": 0.0,
+  "loop": true,
+  "denyut": [
+    1.0,
+    0.45,
+    1.0,
+    0.45
+  ],
+  "kenyaringan_lufs": -16.0,
+  "catatan": "Lagu sementara dari tools/audio. Dung (bedug + kendang dhe) di ketukan 1 dan 3, kendang tak di ketukan 2 dan 4, krek (korek) di sela ketukan."
+}
