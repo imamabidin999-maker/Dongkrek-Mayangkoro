@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TuningRitme" format=3 uid="uid://uj0sivwfh27j"]
+
+[ext_resource type="Script" path="res://scripts/ritme/tuning_ritme.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+jendela_pas = 0.09
+jendela_hampir = 0.15
+dung_sasaran = PackedFloat32Array(0, 2)
+krek_sasaran = PackedFloat32Array(0.5, 1.5, 2.5, 3.5)
+kalibrasi_jumlah = 16
+kalibrasi_buang_awal = 4
+kalibrasi_batas_pencilan = 0.12
+kalibrasi_porsi_sah = 0.66
+kalibrasi_offset_maks = 0.25
+denyut_lama = 0.4
+denyut_skala = 0.6
+denyut_redup = 0.3
+latensi_segarkan = 2.0
